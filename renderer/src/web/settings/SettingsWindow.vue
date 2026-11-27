@@ -141,6 +141,7 @@ import SettingsStashSearch from "../stash-search/stash-search-editor.vue";
 import SettingsStopwatch from "../stopwatch/settings-stopwatch.vue";
 import SettingsItemSearch from "../item-search/settings-item-search.vue";
 import SettingsLeveling from "../leveling/settings-leveling.vue";
+import SettingsActsGuide from "../acts-guide/settings-acts-guide.vue";
 import SettingsLibrary from "../library/settings-library.vue";
 import { disableWidget, enableWidget, findWidget } from "./utils";
 
@@ -349,6 +350,8 @@ function menuByType(type?: string) {
       return [[SettingsItemSearch]];
     case "library":
       return [[SettingsLibrary]];
+    case "acts-guide":
+      return [[SettingsActsGuide]];
     default:
       return [
         [SettingsHotkeys, SettingsChat],

@@ -1151,6 +1151,32 @@ describe("clientLog", () => {
       ).toBe(false);
     }
   });
+
+  it("tracks guide zones independently and normalizes character identity", () => {
+    const log = useClientLog();
+    expect(log.guideZone.value).toBeNull();
+    expect(log.activeCharacter.value).toBeNull();
+
+    const xpZoneBefore = log.zoneName.value;
+    const zone =
+      '2025/09/11 18:21:43 167690796 f0c29dd2 [DEBUG Client 438888] Generating level 15 area "G1_town" with seed 1';
+    log.handleLine(zone);
+    expect(log.guideZone.value).toEqual({ id: "g1_town", sequence: 1 });
+    const firstSequence = log.guideZone.value!.sequence;
+    log.handleLine(zone);
+    expect(log.guideZone.value!.sequence).toBe(firstSequence + 1);
+    expect(log.zoneName.value).toBe(xpZoneBefore);
+    expect(log.activeCharacter.value).toBeNull();
+
+    log.handleLine(
+      "2025/09/11 18:24:03 167830843 3ef232c2 [INFO Client 438888] : Test_Character (Mercenary) is now level 16",
+    );
+    expect(log.activeCharacter.value).toBe("Test_Character");
+    log.handleLine(
+      "2025/09/11 18:24:14 167841593 3ef232c2 [INFO Client 438888] : Test_Character has been slain.",
+    );
+    expect(log.activeCharacter.value).toBe("Test_Character");
+  });
 });
 
 describe("local performance tests", () => {

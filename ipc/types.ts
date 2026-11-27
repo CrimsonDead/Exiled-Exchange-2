@@ -95,7 +95,9 @@ export type IpcEvent =
   | IpcConfigChanged
   | IpcUserAction
   | IpcWriteToFile
-  | IpcReparseLog;
+  | IpcReparseLog
+  | IpcActsGuideOperation
+  | IpcActsGuideState;
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -242,6 +244,35 @@ type IpcWriteToFile = Event<
       data: ClientLogEvent;
       close: boolean;
     }
+>;
+
+export type ActsGuideOperation = {
+  requestId: number;
+  characterName: string | null;
+  guideId: string;
+} & (
+  | { action: "load" | "reset-character" | "reset-all" }
+  | { action: "reset-guide" }
+  | { action: "set-item"; itemId: string; completed: boolean }
+);
+
+export type ActsGuideSnapshot = {
+  requestId: number;
+  status: "waiting" | "ready" | "error";
+  characterName: string | null;
+  guideId: string;
+  completedItemIds: string[];
+  message?: string;
+};
+
+type IpcActsGuideOperation = Event<
+  "CLIENT->MAIN::acts-guide-operation",
+  ActsGuideOperation
+>;
+
+type IpcActsGuideState = Event<
+  "MAIN->CLIENT::acts-guide-state",
+  ActsGuideSnapshot
 >;
 
 export type ClientLogEvent =

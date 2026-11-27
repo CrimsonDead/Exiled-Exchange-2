@@ -16,6 +16,9 @@ export const useClientLog = createGlobalState(() => {
   const zoneName = shallowRef<string>("G1_1"); // default to riverbank
   const playerLevel = shallowRef<number>(1);
   const lastCharacter = shallowRef<string>("");
+  const guideZone = shallowRef<{ id: string; sequence: number } | null>(null);
+  const activeCharacter = shallowRef<string | null>(null);
+  let guideZoneSequence = 0;
   let gameStartMillis = 0;
   let logParseVersion = 0; // UPDATE ME IF GAME LOG FORMAT CHANGES, so the default is correct for current game version
 
@@ -51,6 +54,7 @@ export const useClientLog = createGlobalState(() => {
     if (data.type === ClientLogInfoType.GameStart) {
       gameStartMillis = data.ms;
     } else if (data.type === ClientLogInfoType.LoadZone) {
+      guideZone.value = { id: data.zone, sequence: ++guideZoneSequence };
       // ignore town/hideout for purpose of level tracking
       if (!(data.zone.includes("town") || data.zone.includes("hideout"))) {
         if (data.zone === "g1_1") {
@@ -68,6 +72,15 @@ export const useClientLog = createGlobalState(() => {
       logParseVersion = getClientLogParseVersion(data.version);
     }
 
+    if (
+      data.type === ClientLogInfoType.LevelUp ||
+      data.type === ClientLogInfoType.PermanentBonus ||
+      data.type === ClientLogInfoType.PlayerDeath
+    ) {
+      const characterName = data.charName.trim().replace(/^:\s*/, "");
+      if (characterName) activeCharacter.value = characterName;
+    }
+
     if (data.ms < gameStartMillis) {
       console.warn("Millis rolled over");
     }
@@ -82,6 +95,9 @@ export const useClientLog = createGlobalState(() => {
 
   function testOnlyResetGameMillis() {
     gameStartMillis = 0;
+    guideZoneSequence = 0;
+    guideZone.value = null;
+    activeCharacter.value = null;
   }
 
   return {
@@ -89,6 +105,8 @@ export const useClientLog = createGlobalState(() => {
     playerLevel: readonly(playerLevel),
     areaLevel: readonly(areaLevel),
     zoneName: readonly(zoneName),
+    guideZone: readonly(guideZone),
+    activeCharacter: readonly(activeCharacter),
     setPlayerLevel,
     testOnlyResetGameMillis,
   };

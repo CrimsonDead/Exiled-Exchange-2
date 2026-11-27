@@ -157,7 +157,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 35,
+  configVersion: 36,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -683,6 +683,16 @@ function upgradeConfig(_config: Config): Config {
     config.hideOverlayOnBlur = false;
 
     config.configVersion = 35;
+  }
+
+  if (config.configVersion < 36) {
+    if (!config.widgets.some((w) => w.wmType === "acts-guide")) {
+      config.widgets.push({
+        ...defaultConfig().widgets.find((w) => w.wmType === "acts-guide")!,
+        wmId: Math.max(0, ...config.widgets.map((w) => w.wmId)) + 1,
+      });
+    }
+    config.configVersion = 36;
   }
   /* eslint-enable */
 

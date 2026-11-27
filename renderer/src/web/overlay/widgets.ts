@@ -63,6 +63,10 @@ export interface PriceCheckWidget extends Widget {
   };
 }
 
+export interface ActsGuideWidget extends Widget {
+  anchor: Anchor;
+}
+
 export interface StopwatchWidget extends Widget {
   anchor: Anchor;
   toggleKey: string | null;
