@@ -30,6 +30,6 @@ Damaged or unreadable progress blocks normal checklist mutation without replacin
 
 ## Development verification
 
-Run the fork's renderer and main development commands in separate terminals after generating asset indexes. Production verification and packaging use the commands documented in the fork-local `specs/AGENTS.md`. Use a disposable application-data location for packaged checks so the user's installed EE2 configuration is not changed.
+Run the fork's renderer and main development commands in separate terminals after generating asset indexes. Production verification and packaging use the commands documented in the fork-local `specs/AGENTS.md`. For packaged checks, use a clean executable location, disable updates, and pass an explicit disposable `--user-data-dir` so the installed EE2 configuration is not changed; do not rely on `APPDATA` alone.
 
 Real-game zone changes, character identification, overlay usability, restart persistence, and XP/price-check smoke scenarios require explicit user validation.

@@ -87,7 +87,7 @@ Deferred discoveries belong in `TODO.md`. Changes to this scope require explicit
 | Legacy 2. Guide model and static UI              | [002 — Local guide model and static guide UI](specs/done-002-local-guide-model-and-static-guide-ui.md)                 | Legacy done |
 | Legacy 3. NDJSON zone selection                  | [003 — NDJSON integration and current-zone selection](specs/done-003-ndjson-integration-and-current-zone-selection.md) | Legacy done |
 | Legacy 4. Manual persistence/reset               | [004 — Manual checklist persistence and reset](specs/done-004-manual-checklist-persistence-and-reset.md)               | Legacy done |
-| 1. Fork migration and integrated baseline        | [005 — EE2 fork migration](specs/005-ee2-fork-migration.md)                                                            | In progress |
+| 1. Fork migration and integrated baseline        | [005 — EE2 fork migration](specs/done-005-ee2-fork-migration.md)                                                       | Done        |
 | 2. Shared log reliability and character identity | [006 — Shared log reliability and character identity](specs/006-shared-log-reliability-and-character-identity.md)      | Draft       |
 | 3. Evidence-based automatic completion           | [007 — Evidence-based automatic completion](specs/007-evidence-based-automatic-completion.md)                          | Draft       |
 | 4. Local diagrams                                | [008 — Local diagrams](specs/008-local-diagrams.md)                                                                    | Draft       |

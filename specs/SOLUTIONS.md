@@ -135,7 +135,7 @@ Add a new entry for each consequential decision. Use sequential IDs and English 
 - **Date:** 2026-11-27
 - **Status:** accepted
 - **Source:** user
-- **Related spec:** docs/mvp-1.0.0/specs/005-ee2-fork-migration.md
+- **Related spec:** docs/mvp-1.0.0/specs/done-005-ee2-fork-migration.md
 - **Context:** The user already runs EE2 for price checking and other tools and does not want a second application and overlay. NDJSON export is unreliable and lacks timely character identity, while the standalone companion cannot fix its producer. EE2 supplies the desired overlay, settings, widgets, client-log pipeline, and adjacent gameplay utilities.
 - **Decision:** Develop Acts Guide as a cohesive widget module in the editable `../Exiled-Exchange-2` fork. Reuse EE2's application, overlay, configuration, localization, client-log, and packaging infrastructure. Keep this repository for documentation and legacy migration sources. Release the result as a distinct fork edition with its own explicitly approved release/update configuration; do not depend on a separate EE2 runtime or NDJSON export. Supersede SOL-001, SOL-002, SOL-003, SOL-005, and SOL-007. Preserve SOL-004's content/state separation and SOL-008's per-character isolation; replace only its limited detection mechanism when verified evidence is implemented.
 - **Alternatives:** A standalone raw-log application would duplicate infrastructure and add a second overlay. The standalone NDJSON companion cannot control producer defects or missing events. An external plugin is unavailable in EE2.

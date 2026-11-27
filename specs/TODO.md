@@ -51,7 +51,7 @@ Add entries with sequential IDs and English text. Link the source and any result
 
 - **Status:** pending
 - **Added:** 2026-11-27
-- **Source:** docs/mvp-1.0.0/specs/005-ee2-fork-migration.md
+- **Source:** docs/mvp-1.0.0/specs/done-005-ee2-fork-migration.md
 - **Specification:** none
 - **Blocking:** none for specification 005
 - **Description:** Add automated main-process persistence tests when the main package gains a test runner. The user explicitly deferred them for this baseline rather than adding a dependency.
@@ -61,7 +61,7 @@ Add entries with sequential IDs and English text. Link the source and any result
 
 - **Status:** pending
 - **Added:** 2026-11-27
-- **Source:** docs/mvp-1.0.0/specs/005-ee2-fork-migration.md audit
+- **Source:** docs/mvp-1.0.0/specs/done-005-ee2-fork-migration.md audit
 - **Specification:** docs/mvp-1.0.0/specs/006-shared-log-reliability-and-character-identity.md
 - **Blocking:** none for the integrated baseline
 - **Description:** Reproduce and diagnose `GameLogWatcher.restart` failing to resume after disabling and re-enabling log reading with the same path. This upstream lifecycle defect is outside specification 005.

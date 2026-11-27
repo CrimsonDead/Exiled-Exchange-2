@@ -1,9 +1,9 @@
 # 005 — EE2 fork migration
 
-- **Status:** in-progress
+- **Status:** done
 - **Created:** 2026-11-27
 - **Approved:** 2026-11-27
-- **Completed:** pending
+- **Completed:** 2026-11-27
 - **MVP stage:** 1
 
 ## 1. Goal and scope
@@ -110,18 +110,18 @@ The exact split of small pure helpers may follow EE2 conventions; do not add a r
 
 ## 4. Acceptance and verification
 
-- [ ] The EE2 widget menu opens one Acts Guide overlay widget; positioning, visibility, settings, restart restoration, and existing widget behavior work without a companion process.
-- [ ] The bundled guide contains the same 9 ordered visits and 13 stable items as the verified prototype, with Russian/English text and per-field English fallback.
-- [ ] Invalid JSON structure, unsupported schema, duplicate IDs, missing English, invalid collections, and unknown optional fields behave as tested in the prototype; errors identify content/entity context and do not crash EE2.
-- [ ] Startup shows unknown zone rather than assuming `G1_1`. New valid zones select the first exact ID/alias match; repeated zones, manual navigation, and unmatched zones follow the functional rules.
-- [ ] Only the three supported newly parsed character events enable the correct character's checklist. Unknown character is read-only and does not expose another character's marks.
-- [ ] Completion/uncompletion, restart, character switching, scoped resets, cancellation, damaged-data blocking, and explicit all-character recovery match the prototype behavior.
-- [ ] Mutations are validated and serialized; failed reads/writes never show false success or silently replace damaged data. Guide state is separate from EE2 widget configuration and bundled content.
-- [ ] No NDJSON export or Library alpha is needed for zone/checklist behavior, and no standalone Electron/preload/discovery/watcher code is imported into the fork.
-- [ ] Existing XP Tracker player/area behavior and existing client-log event generation pass focused regression tests. Price check and other unrelated EE2 features receive build and smoke regression checks.
-- [ ] Renderer and main typecheck, lint, Prettier check, production builds, and applicable renderer tests pass; main packaging succeeds.
-- [ ] The packaged fork opens and operates the guide from a clean test location without either source checkout or a development server. It uses a disposable test configuration rather than overwriting the user's real installation.
-- [ ] Real-game zone changes, three character-bearing events, overlay usability, restart, and existing XP/price-check smoke scenarios are explicitly listed for user validation and remain unverified until performed.
+- [x] The EE2 widget menu opens one Acts Guide overlay widget; positioning, visibility, settings, restart restoration, and existing widget behavior work without a companion process.
+- [x] The bundled guide contains the same 9 ordered visits and 13 stable items as the verified prototype, with Russian/English text and per-field English fallback.
+- [x] Invalid JSON structure, unsupported schema, duplicate IDs, missing English, invalid collections, and unknown optional fields behave as tested in the prototype; errors identify content/entity context and do not crash EE2.
+- [x] Startup shows unknown zone rather than assuming `G1_1`. New valid zones select the first exact ID/alias match; repeated zones, manual navigation, and unmatched zones follow the functional rules.
+- [x] Only the three supported newly parsed character events enable the correct character's checklist. Unknown character is read-only and does not expose another character's marks.
+- [x] Completion/uncompletion, restart, character switching, scoped resets, cancellation, damaged-data blocking, and explicit all-character recovery match the prototype behavior.
+- [x] Mutations are validated and serialized; failed reads/writes never show false success or silently replace damaged data. Guide state is separate from EE2 widget configuration and bundled content.
+- [x] No NDJSON export or Library alpha is needed for zone/checklist behavior, and no standalone Electron/preload/discovery/watcher code is imported into the fork.
+- [x] Existing XP Tracker player/area behavior and existing client-log event generation pass focused regression tests. Price check and other unrelated EE2 features receive build and smoke regression checks.
+- [x] Renderer and main typecheck, lint, Prettier check, production builds, and applicable renderer tests pass; main packaging succeeds.
+- [x] The packaged fork opens and operates the guide from a clean test location without either source checkout or a development server. It uses a disposable test configuration rather than overwriting the user's real installation.
+- [x] Real-game zone changes, three character-bearing events, overlay usability, restart, and existing XP/price-check smoke scenarios are explicitly listed for user validation and remain unverified until performed.
 
 ## 5. Decisions and dependencies
 
@@ -137,6 +137,10 @@ The exact split of small pure helpers may follow EE2 conventions; do not add a r
 
 Implemented the integrated baseline in the fork: guide content/validation/matching, independent zone and normalized character state, narrow IPC, atomic main-side persistence, widget/settings/config migration, and English/Russian UI. Fork documentation and the integrated user guide are under `../Exiled-Exchange-2/specs/`.
 
-Verified: both packages' typecheck, lint, and production builds; focused content and client-log tests; real filesystem fixtures for set/restart/load/reset and damaged-data preservation/recovery; scoped Prettier checks. Full renderer suite: 533 passed, 2 skipped, and one pre-existing `FullCampaign.txt` failure (no recognized events, also when isolated). Main-process automated tests are deferred by user decision (TODO-004).
+Verified: both packages' typecheck, lint, and production builds; focused content and client-log tests; real filesystem fixtures for set/restart/load/reset and damaged-data preservation/recovery; migration-scoped Prettier checks with existing line endings preserved. Full renderer suite after the required asset-index generation: 533 passed, 2 skipped, and one pre-existing `FullCampaign.txt` failure. The isolated failure reproduces at `specs/web/client-log.test.ts:792`: `Host.sendEvent` is never called because the fixture produces no recognized events. The unrelated parser was not changed. Main-process automated tests are deferred by user decision (TODO-004).
 
-Packaging reached Windows executable generation but could not finish because extracting `winCodeSign` requires symbolic-link privilege unavailable to the current Windows account. Packaged-operation, targeted overlay inspection, and real-game scenarios remain unverified. Await user approval; status remains `in-progress`.
+`npm run package` completed successfully on the current Windows account, producing NSIS and portable executables; the earlier `winCodeSign` symbolic-link failure did not recur. The portable executable was copied to a clean location and run without a development server, with updater disabled and an explicit disposable `--user-data-dir`. Its EE2 configuration, anonymized `Client.txt`, and `acts-guide.json` were confined to that test profile.
+
+Targeted inspection of the real overlay verified startup unknown/read-only state, all 9 visits and 13 items, manual navigation, scrolling, checkbox persistence, reset confirmations, and Acts Guide settings. Anonymized fixture events verified exact ID/alias matching, repeated zones and towns, unmatched zones, level-up/permanent-bonus/player-death identity, character switching, restart restoration only after a new character event, and guide/character/all-character reset scopes. XP Tracker updated from fixture level-ups, price check opened and parsed a known `Divine Crown`, and the unrelated Map rolling widget opened. No migration regression was found.
+
+The user subsequently confirmed the real-game validation: actual zone transitions including repeated towns and unmatched zones; genuine level-up, permanent-bonus, and death events for character identification; overlay usability while playing; persistence across a real application restart; and in-game XP Tracker, price-check, and unrelated-widget smoke checks. Explicit approval was received on 2026-11-27, and the specification is complete.
