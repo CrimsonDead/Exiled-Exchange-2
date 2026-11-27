@@ -50,9 +50,9 @@ Each stage requires its own approved specification. This roadmap defines scope a
 
 The migration preserves the prototype's deliberate unknown-character behavior. It does not depend on NDJSON export and does not claim to fix prompt character detection by itself.
 
-### 2. Shared log reliability and prompt character identity
+### 2. Prompt character identity
 
-**Outcome:** Necessary log lifecycle defects are diagnosed at their root, required missing events are added from demonstrated log evidence, and a character is identified promptly after a supported login/character-selection flow.
+**Outcome:** Required missing events are added from demonstrated log evidence, and a character is identified promptly after a supported login/character-selection flow. Log reliability investigation is deferred until a concrete reproducible case is available.
 
 This stage explicitly protects XP Tracker, existing events, and NDJSON export. If the game provides no sufficient character evidence, the specification must record the limitation and obtain a user decision rather than guess.
 
@@ -88,7 +88,7 @@ Deferred discoveries belong in `TODO.md`. Changes to this scope require explicit
 | Legacy 3. NDJSON zone selection                  | [003 — NDJSON integration and current-zone selection](specs/done-003-ndjson-integration-and-current-zone-selection.md) | Legacy done |
 | Legacy 4. Manual persistence/reset               | [004 — Manual checklist persistence and reset](specs/done-004-manual-checklist-persistence-and-reset.md)               | Legacy done |
 | 1. Fork migration and integrated baseline        | [005 — EE2 fork migration](specs/done-005-ee2-fork-migration.md)                                                       | Done        |
-| 2. Shared log reliability and character identity | [006 — Shared log reliability and character identity](specs/006-shared-log-reliability-and-character-identity.md)      | Draft       |
+| 2. Prompt character identity                     | [006 — Prompt character identity](specs/done-006-prompt-character-identity.md)                                           | Done        |
 | 3. Evidence-based automatic completion           | [007 — Evidence-based automatic completion](specs/007-evidence-based-automatic-completion.md)                          | Draft       |
 | 4. Local diagrams                                | [008 — Local diagrams](specs/008-local-diagrams.md)                                                                    | Draft       |
 | 5. Stabilization and fork release validation     | [009 — MVP stabilization and fork release](specs/009-mvp-stabilization-and-fork-release.md)                            | Draft       |

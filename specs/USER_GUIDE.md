@@ -18,7 +18,9 @@ Invalid or unavailable bundled content produces a visible error without preventi
 
 ## Complete and reset checklist items
 
-The baseline identifies the active character only from newly parsed level-up, permanent-bonus, and player-death events. A zone change does not identify a character. Until then, all guide content remains readable but checkboxes are disabled and no previous character's marks are shown.
+When the active character is unknown after a zone finishes loading, EE2 sends one visible local-chat message: `Exiled Exchange 2 initialized: <unique code>`. The character name on that exact response identifies the active character. The message is not repeated between zones; returning to character selection permits one new message for the next character. Newly parsed level-up, permanent-bonus, and player-death events also identify the character.
+
+Until identification, all guide content remains readable but checkboxes are disabled and no previous character's marks are shown.
 
 Once identified, select or clear a checkbox to save that character's progress automatically. Progress survives application restarts and is independent between exact case-sensitive character names. The interface reports saving and storage failures; a failed write is not shown as success.
 

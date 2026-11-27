@@ -215,7 +215,7 @@ type IpcReparseLog = Event<"CLIENT->MAIN::re-parse-log">;
 type IpcUpdaterState = Event<"MAIN->CLIENT::updater-state", UpdateInfo>;
 
 // Hotkeyable actions are defined in `ShortcutAction`.
-// Actions below are triggered by user interaction with the UI.
+// Actions below are sent by clients to perform a main-process operation.
 type IpcUserAction = Event<
   "CLIENT->MAIN::user-action",
   | {
@@ -223,6 +223,10 @@ type IpcUserAction = Event<
     }
   | {
       action: "stash-search";
+      text: string;
+    }
+  | {
+      action: "identify-character";
       text: string;
     }
 >;
@@ -277,6 +281,8 @@ type IpcActsGuideState = Event<
 
 export type ClientLogEvent =
   | GeneralLogEvent
+  | LoadingCompleteEvent
+  | CharacterIdentityEvent
   | LoadZoneEvent
   | LevelUpEvent
   | GameVersionEvent
@@ -296,6 +302,16 @@ type BaseLogEvent = {
 
 export type GeneralLogEvent = BaseLogEvent & {
   type: "log" | "game-start" | "login";
+};
+
+export type LoadingCompleteEvent = BaseLogEvent & {
+  type: "loading-complete";
+};
+
+export type CharacterIdentityEvent = BaseLogEvent & {
+  type: "character-identity";
+  charName: string;
+  token: string;
 };
 
 export type LoadZoneEvent = BaseLogEvent & {

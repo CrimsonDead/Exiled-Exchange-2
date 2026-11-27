@@ -1177,6 +1177,119 @@ describe("clientLog", () => {
     );
     expect(log.activeCharacter.value).toBe("Test_Character");
   });
+
+  it("identifies the character from the exact one-time local-chat token", () => {
+    const log = useClientLog();
+    const loadingComplete =
+      "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds";
+
+    log.handleLine(loadingComplete);
+    log.handleLine(loadingComplete);
+
+    const identityActions = vi
+      .mocked(Host.sendEvent)
+      .mock.calls.filter(
+        (call) =>
+          call[0].name === "CLIENT->MAIN::user-action" &&
+          call[0].payload.action === "identify-character",
+      );
+    expect(identityActions).toHaveLength(1);
+    const token = (identityActions[0]![0].payload as { text: string }).text;
+    expect(token).toMatch(/^Exiled Exchange 2 initialized: [0-9a-f-]{36}$/);
+
+    log.handleLine(
+      `2026/11/27 21:49:38 5169000 3ef23348 [INFO Client 10504] Test_Character: ${token}`,
+    );
+    log.handleLine(loadingComplete);
+
+    expect(log.activeCharacter.value).toBe("Test_Character");
+    expect(
+      vi
+        .mocked(Host.sendEvent)
+        .mock.calls.filter(
+          (call) =>
+            call[0].name === "CLIENT->MAIN::user-action" &&
+            call[0].payload.action === "identify-character",
+        ),
+    ).toHaveLength(1);
+  });
+
+  it("ignores ordinary chat, near misses, and stale identity tokens", () => {
+    const log = useClientLog();
+    log.handleLine(
+      "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds",
+    );
+    const action = vi
+      .mocked(Host.sendEvent)
+      .mock.calls.find(
+        (call) =>
+          call[0].name === "CLIENT->MAIN::user-action" &&
+          call[0].payload.action === "identify-character",
+      );
+    const token = (action![0].payload as { text: string }).text;
+    const wrongToken =
+      "Exiled Exchange 2 initialized: 00000000-0000-0000-0000-000000000000";
+
+    for (const message of [
+      "Test_Character: ordinary message",
+      `Test_Character: ${token} extra`,
+      `#Test_Character: ${token}`,
+      `Test_Character: ${wrongToken}`,
+    ]) {
+      log.handleLine(
+        `2026/11/27 21:49:38 5169000 3ef23348 [INFO Client 10504] ${message}`,
+      );
+    }
+    expect(log.activeCharacter.value).toBeNull();
+
+    log.handleLine(
+      `2026/11/27 21:49:39 5169000 3ef23348 [INFO Client 10504] Test_Character: ${token}`,
+    );
+    expect(log.activeCharacter.value).toBe("Test_Character");
+  });
+
+  it("clears identity at character selection and permits one new token", () => {
+    const log = useClientLog();
+    log.handleLine(
+      "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds",
+    );
+    const firstToken = (
+      vi
+        .mocked(Host.sendEvent)
+        .mock.calls.find(
+          (call) =>
+            call[0].name === "CLIENT->MAIN::user-action" &&
+            call[0].payload.action === "identify-character",
+        )![0].payload as { text: string }
+    ).text;
+    log.handleLine(
+      "2026/11/27 21:56:37 5589250 3ef23348 [INFO Client 10504] : Confirmed_Character (Sorceress) is now level 2",
+    );
+    log.handleLine(
+      `2026/11/27 21:56:38 5589250 3ef23348 [INFO Client 10504] Stale_Character: ${firstToken}`,
+    );
+    expect(log.activeCharacter.value).toBe("Confirmed_Character");
+
+    log.handleLine(
+      "2026/11/27 21:59:17 2149375 7fbd1225 [INFO Client 6376] [SCENE] Set Source [(unknown)]",
+    );
+    expect(log.activeCharacter.value).toBeNull();
+    log.handleLine(
+      "2026/11/27 21:59:21 2153593 4cba6a95 [INFO Client 6376] [LOADING SCREEN] (The Ardura Caravan) Duration = 1.77197 seconds",
+    );
+
+    const identityActions = vi
+      .mocked(Host.sendEvent)
+      .mock.calls.filter(
+        (call) =>
+          call[0].name === "CLIENT->MAIN::user-action" &&
+          call[0].payload.action === "identify-character",
+      );
+    expect(identityActions).toHaveLength(2);
+    expect((identityActions[1]![0].payload as { text: string }).text).not.toBe(
+      firstToken,
+    );
+  });
 });
 
 describe("local performance tests", () => {

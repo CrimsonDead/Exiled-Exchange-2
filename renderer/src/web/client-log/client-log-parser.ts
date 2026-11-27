@@ -5,6 +5,8 @@ export enum ClientLogInfoType {
   Log = "log",
   GameStart = "game-start",
   Login = "login",
+  LoadingComplete = "loading-complete",
+  CharacterIdentity = "character-identity",
   LoadZone = "load-zone",
   LevelUp = "level-up",
   GameVersion = "game-version",
@@ -24,6 +26,7 @@ enum LogNamespace {
   Http2 = "HTTP2",
   Window = "WINDOW",
   Scene = "SCENE",
+  LoadingScreen = "LOADING SCREEN",
 }
 
 const GAME_VERSION_LINE = "User agent: PoE poe2_production/tags/";
@@ -44,6 +47,11 @@ const SKILL_POINT_REGEX =
   /You have received (?<points>(\d+|an?)) (?<point_type>.*) Skill Points?\./;
 
 const MAP_NAV_REGEX = /Set Source \[(?<map_name>.+)\]/;
+const LOADING_COMPLETE_REGEX = /^\(.+\) Duration = \d+(?:\.\d+)? seconds$/;
+export const CHARACTER_IDENTITY_PREFIX = "Exiled Exchange 2 initialized: ";
+const CHARACTER_IDENTITY_REGEX = new RegExp(
+  `^(?<char_name>.+): (?<token>${CHARACTER_IDENTITY_PREFIX}[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$`,
+);
 
 const AFK_MODE_ON = 'AFK mode is now ON. Autoreply "This player is AFK."';
 const AFK_MODE_OFF = "AFK mode is now OFF.";
@@ -101,6 +109,10 @@ function parseLogVersion0(
         type: ClientLogInfoType.AltTab,
         gameFocused: false,
       };
+    }
+  } else if (namespace === LogNamespace.LoadingScreen) {
+    if (LOADING_COMPLETE_REGEX.test(text)) {
+      data = { ...data, type: ClientLogInfoType.LoadingComplete };
     }
   } else if (namespace === LogNamespace.Scene) {
     if ((match = text.match(MAP_NAV_REGEX))) {
@@ -214,6 +226,13 @@ function parseLogVersion0(
       // some guild message
     } else if (text[0] === "$") {
       // some trade message
+    } else if ((match = text.match(CHARACTER_IDENTITY_REGEX))) {
+      data = {
+        ...data,
+        type: ClientLogInfoType.CharacterIdentity,
+        charName: match.groups!.char_name.trim(),
+        token: match.groups!.token,
+      };
     } else if ((match = text.match(_$.LOG_ZONE_GEN))) {
       // zone load
 

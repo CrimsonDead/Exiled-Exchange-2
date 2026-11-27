@@ -19,22 +19,22 @@ Add entries with sequential IDs and English text. Link the source and any result
 
 ## TODO-001 — Prompt active-character detection
 
-- **Status:** pending
+- **Status:** done
 - **Added:** 2026-11-26
 - **Source:** docs/mvp-1.0.0/specs/done-004-manual-checklist-persistence-and-reset.md
-- **Specification:** docs/mvp-1.0.0/specs/006-shared-log-reliability-and-character-identity.md
-- **Blocking:** specification 006 requires verified real login/character-selection evidence
+- **Specification:** docs/mvp-1.0.0/specs/done-006-prompt-character-identity.md
+- **Blocking:** none
 - **Description:** Replace or supplement the integrated baseline's infrequent `level-up`, `permanent-bonus`, and `player-death` detection with prompt identity from demonstrated log evidence. Preserve explicit unknown/read-only behavior and per-character isolation; never guess identity or use process memory.
-- **Completion note:** pending
+- **Completion note:** Completed 2026-11-27. A single local-chat identity message with an exact-match UUID identifies the real character name promptly. The user confirmed character identification and switching with no repeated messages between zones.
 
 ## TODO-002 — NDJSON export stops after relogin
 
 - **Status:** pending
 - **Added:** 2026-11-26
 - **Source:** docs/mvp-1.0.0/specs/done-004-manual-checklist-persistence-and-reset.md
-- **Specification:** docs/mvp-1.0.0/specs/006-shared-log-reliability-and-character-identity.md
-- **Blocking:** none for the integrated guide; required only for a reproduced shared consumer/export defect
-- **Description:** Reproduce and diagnose the reported EE2 export failure across game relogin. Trace watcher, reader, parser, renderer, and writer lifecycle before naming a cause. The integrated guide uses in-process events, so NDJSON is not its runtime dependency. Apply only a minimal approved root-cause fix with regression tests for XP Tracker and export.
+- **Specification:** none; deferred from specification 006 on 2026-11-27
+- **Blocking:** a concrete reproducible case supplied by the user
+- **Description:** Reproduce and diagnose the reported EE2 export failure across game relogin only after a concrete case is encountered. Trace watcher, reader, parser, renderer, and writer lifecycle before naming a cause. The integrated guide uses in-process events, so NDJSON is not its runtime dependency. Apply only a minimal approved root-cause fix with regression tests for XP Tracker and export.
 - **Completion note:** pending
 
 ## TODO-003 — Investigate EE2 Leveling tab
@@ -62,7 +62,17 @@ Add entries with sequential IDs and English text. Link the source and any result
 - **Status:** pending
 - **Added:** 2026-11-27
 - **Source:** docs/mvp-1.0.0/specs/done-005-ee2-fork-migration.md audit
-- **Specification:** docs/mvp-1.0.0/specs/006-shared-log-reliability-and-character-identity.md
-- **Blocking:** none for the integrated baseline
-- **Description:** Reproduce and diagnose `GameLogWatcher.restart` failing to resume after disabling and re-enabling log reading with the same path. This upstream lifecycle defect is outside specification 005.
+- **Specification:** none; deferred from specification 006 on 2026-11-27
+- **Blocking:** a concrete reproducible case supplied by the user
+- **Description:** Reproduce and diagnose `GameLogWatcher.restart` failing to resume after disabling and re-enabling log reading with the same path only after a concrete case is encountered. This upstream lifecycle defect is outside specifications 005 and 006.
+- **Completion note:** pending
+
+## TODO-006 — Full campaign client-log fixture test
+
+- **Status:** pending
+- **Added:** 2026-11-27
+- **Source:** docs/mvp-1.0.0/specs/done-006-prompt-character-identity.md
+- **Specification:** none
+- **Blocking:** none for specification 006
+- **Description:** Investigate `specs/web/client-log.test.ts > Should parse full campaign client log`, whose `expect(Host.sendEvent).toHaveBeenCalled()` assertion fails. The failure was reproduced before the specification 006 changes and is unrelated to its character-identity behavior. The other 536 tests passed and 2 were skipped.
 - **Completion note:** pending

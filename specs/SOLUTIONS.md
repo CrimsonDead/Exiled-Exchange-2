@@ -14,6 +14,7 @@ This journal records durable project decisions, not routine task activity. Use t
 - SOL-008 — Character-scoped checklist identity
 - SOL-009 — Context-efficient task workflow
 - SOL-010 — Integrated EE2 fork and distribution
+- SOL-011 — Prompt character identity from local chat
 
 ## Entry format
 
@@ -111,7 +112,7 @@ Add a new entry for each consequential decision. Use sequential IDs and English 
 ## SOL-008 — Character-scoped checklist identity
 
 - **Date:** 2026-11-26
-- **Status:** accepted
+- **Status:** superseded by SOL-011
 - **Source:** user
 - **Related spec:** docs/mvp-1.0.0/specs/done-004-manual-checklist-persistence-and-reset.md
 - **Context:** `load-zone` has no character identity, and checklist progress must not leak between characters or project runs.
@@ -140,3 +141,14 @@ Add a new entry for each consequential decision. Use sequential IDs and English 
 - **Decision:** Develop Acts Guide as a cohesive widget module in the editable `../Exiled-Exchange-2` fork. Reuse EE2's application, overlay, configuration, localization, client-log, and packaging infrastructure. Keep this repository for documentation and legacy migration sources. Release the result as a distinct fork edition with its own explicitly approved release/update configuration; do not depend on a separate EE2 runtime or NDJSON export. Supersede SOL-001, SOL-002, SOL-003, SOL-005, and SOL-007. Preserve SOL-004's content/state separation and SOL-008's per-character isolation; replace only its limited detection mechanism when verified evidence is implemented.
 - **Alternatives:** A standalone raw-log application would duplicate infrastructure and add a second overlay. The standalone NDJSON companion cannot control producer defects or missing events. An external plugin is unavailable in EE2.
 - **Consequences:** Familiar usage and shared infrastructure reduce migration work, but the fork must merge upstream EE2 changes deliberately and regression-test shared consumers. Guide changes remain isolated where possible. Public updates must not come from or overwrite through the upstream EE2 channel. The legacy prototype remains available until migration is approved; its shell, IPC, NDJSON integration, and packaging are not carried forward.
+
+## SOL-011 — Prompt character identity from local chat
+
+- **Date:** 2026-11-27
+- **Status:** accepted
+- **Source:** joint
+- **Related spec:** docs/mvp-1.0.0/specs/done-006-prompt-character-identity.md
+- **Context:** The user's real `Client.txt` proved that login, character selection, and zone generation contain no character name, while local chat contains the exact character name. Waiting for infrequent gameplay events left the checklist read-only for too long.
+- **Decision:** After loading completes with unknown identity, send one visible local-chat message, `Exiled Exchange 2 initialized: <cryptographically random UUID>`, through the existing game-input path only while the game is active. Accept only a complete exact match of the outstanding token. Preserve unknown/read-only behavior, exact case-sensitive per-character isolation, existing identity events, and invalidation on return to character selection.
+- **Alternatives:** Guessing identity from other events and adding manual character selection were rejected. Relogin and restart reliability changes remain deferred pending a concrete reproducible case.
+- **Consequences:** Character identity is established promptly without process memory or internal game APIs. Users see one explanatory initialization message per identity lifecycle. The existing parser, export path, XP Tracker, and guide retain their responsibilities. Supersedes SOL-008's limited detection mechanism while retaining its isolation guarantees.

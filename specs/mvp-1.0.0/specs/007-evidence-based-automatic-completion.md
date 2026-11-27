@@ -49,7 +49,7 @@ Work order: choose and approve concrete initial item/event mappings; implement s
 ## 5. Decisions and dependencies
 
 - Depends on specifications 005 and, for any newly required evidence, 006.
-- Reuses `SOL-004`, `SOL-008`, `SOL-010`, and the integrated store/content modules.
+- Reuses `SOL-004`, `SOL-011`, `SOL-010`, and the integrated store/content modules.
 - Blocking decision before approval: select the concrete initial item-to-event mappings and manual-uncompletion/replay semantics from verified guide content. No automatic behavior is authorized by this draft alone.
 - Open questions: none beyond that explicit content/product decision.
 

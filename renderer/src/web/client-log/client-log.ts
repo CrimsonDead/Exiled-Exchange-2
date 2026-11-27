@@ -3,6 +3,7 @@ import { readonly, shallowRef } from "vue";
 import { Host } from "@/web/background/IPC";
 import { ClientLogEvent } from "@ipc/types";
 import {
+  CHARACTER_IDENTITY_PREFIX,
   ClientLogInfoType,
   getClientLogParseVersion,
   parseClientLogText,
@@ -19,6 +20,7 @@ export const useClientLog = createGlobalState(() => {
   const guideZone = shallowRef<{ id: string; sequence: number } | null>(null);
   const activeCharacter = shallowRef<string | null>(null);
   let guideZoneSequence = 0;
+  let identityToken: string | null = null;
   let gameStartMillis = 0;
   let logParseVersion = 0; // UPDATE ME IF GAME LOG FORMAT CHANGES, so the default is correct for current game version
 
@@ -53,6 +55,14 @@ export const useClientLog = createGlobalState(() => {
   function updateRefsFromData(data: ClientLogEvent) {
     if (data.type === ClientLogInfoType.GameStart) {
       gameStartMillis = data.ms;
+    } else if (data.type === ClientLogInfoType.LoadingComplete) {
+      if (!activeCharacter.value && !identityToken) {
+        identityToken = `${CHARACTER_IDENTITY_PREFIX}${crypto.randomUUID()}`;
+        Host.sendEvent({
+          name: "CLIENT->MAIN::user-action",
+          payload: { action: "identify-character", text: identityToken },
+        });
+      }
     } else if (data.type === ClientLogInfoType.LoadZone) {
       guideZone.value = { id: data.zone, sequence: ++guideZoneSequence };
       // ignore town/hideout for purpose of level tracking
@@ -70,6 +80,17 @@ export const useClientLog = createGlobalState(() => {
       lastCharacter.value = data.charName;
     } else if (data.type === ClientLogInfoType.GameVersion) {
       logParseVersion = getClientLogParseVersion(data.version);
+    } else if (
+      data.type === ClientLogInfoType.MapNav &&
+      data.mapName === "(unknown)"
+    ) {
+      activeCharacter.value = null;
+      identityToken = null;
+    } else if (data.type === ClientLogInfoType.CharacterIdentity) {
+      if (data.token === identityToken) {
+        activeCharacter.value = data.charName;
+        identityToken = null;
+      }
     }
 
     if (
@@ -78,7 +99,10 @@ export const useClientLog = createGlobalState(() => {
       data.type === ClientLogInfoType.PlayerDeath
     ) {
       const characterName = data.charName.trim().replace(/^:\s*/, "");
-      if (characterName) activeCharacter.value = characterName;
+      if (characterName) {
+        activeCharacter.value = characterName;
+        identityToken = null;
+      }
     }
 
     if (data.ms < gameStartMillis) {
@@ -98,6 +122,7 @@ export const useClientLog = createGlobalState(() => {
     guideZoneSequence = 0;
     guideZone.value = null;
     activeCharacter.value = null;
+    identityToken = null;
   }
 
   return {

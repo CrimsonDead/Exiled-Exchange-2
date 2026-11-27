@@ -73,6 +73,14 @@ export class Shortcuts {
     this.server.onEventAnyClient("CLIENT->MAIN::user-action", (e) => {
       if (e.action === "stash-search") {
         stashSearch(e.text, this.clipboard, this.overlay);
+      } else if (e.action === "identify-character") {
+        if (this.poeWindow.isActive) {
+          typeInChat(e.text, true, this.clipboard);
+        } else {
+          this.logger.write(
+            "info [Shortcuts] Character identity message skipped because the game is not active",
+          );
+        }
       }
     });
 
