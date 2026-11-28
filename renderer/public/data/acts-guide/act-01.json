@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "act-01",
   "title": {
     "en": "Act 1",
@@ -102,6 +102,11 @@
           "text": {
             "en": "Kill the boss Beira and use her quest item to gain 10% cold resistance.",
             "ru": "Босс Beira - убиваем - прожимаем квестовый предмет с нее на 10% колд реза"
+          },
+          "autoComplete": {
+            "event": "permanent-bonus",
+            "zone": "g1_2",
+            "permanentBonus": "+10% to [Resistances|Cold Resistance]."
           }
         }
       ],
@@ -193,8 +198,12 @@
         {
           "id": "the-grelwood-grim-tangle-travel",
           "text": {
-            "en": "Use the checkpoint to travel to The Grim Tangle.",
-            "ru": "По чекпоинту тпаемся к The Grim Tangle"
+            "en": "Travel to The Grim Tangle.",
+            "ru": "Переходим в The Grim Tangle."
+          },
+          "autoComplete": {
+            "event": "load-zone",
+            "zone": "g1_6"
           }
         }
       ]

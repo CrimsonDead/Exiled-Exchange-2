@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { findVisit, selectText, validateGuide } from "@/web/acts-guide/guide";
+import {
+  findVisit,
+  selectText,
+  validateGuide,
+  validateGuideDetailed,
+} from "@/web/acts-guide/guide";
 
 const source = JSON.parse(
   fs.readFileSync(
@@ -26,10 +31,51 @@ describe("Acts Guide content", () => {
     expect(selectText(guide.title, "de")).toBe("Act 1");
   });
 
+  it("configures exactly two automatic items and eleven plain guidance items", () => {
+    const guide = validateGuide(source);
+    const items = guide.visits.flatMap((visit) => visit.items);
+    const automatic = items.filter((item) => item.autoComplete);
+    expect(automatic.map((item) => item.id)).toEqual([
+      "clearfell-beira",
+      "the-grelwood-grim-tangle-travel",
+    ]);
+    expect(items).toHaveLength(13);
+    expect(automatic[0].autoComplete).toEqual({
+      event: "permanent-bonus",
+      zone: "g1_2",
+      permanentBonus: "+10% to [Resistances|Cold Resistance].",
+    });
+  });
+
+  it("keeps an item readable but disables its invalid automatic rule", () => {
+    const custom = validGuide();
+    custom.visits[2].items[1].autoComplete.permanentBonus = "";
+    const { guide, errors } = validateGuideDetailed(custom);
+    const item = guide.visits[2].items[1];
+    expect(item.text.en).toContain("Beira");
+    expect(item.autoComplete).toBeUndefined();
+    expect(errors[0]).toContain("visits[2].items[1].autoComplete");
+  });
+
+  it("accepts supported rules on custom item IDs", () => {
+    const custom = validGuide();
+    custom.visits[0].items[0] = {
+      id: "my-custom-step",
+      text: { en: "My custom step" },
+      autoComplete: { event: "load-zone", zone: "g1_1" },
+    };
+    const { guide, errors } = validateGuideDetailed(custom);
+    expect(errors).toEqual([]);
+    expect(guide.visits[0].items[0].autoComplete).toEqual({
+      event: "load-zone",
+      zone: "g1_1",
+    });
+  });
+
   it.each([
     [
       "schema version",
-      (guide: any) => (guide.schemaVersion = 2),
+      (guide: any) => (guide.schemaVersion = 3),
       "unsupported schemaVersion",
     ],
     [

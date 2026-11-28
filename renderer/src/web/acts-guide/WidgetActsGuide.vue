@@ -27,7 +27,16 @@
       </header>
 
       <div v-if="contentError" class="p-2 text-red-500">{{ contentError }}</div>
-      <template v-else-if="guide">
+      <div
+        v-if="contentWarning"
+        class="p-2 text-xs text-yellow-500 whitespace-pre-line border-b border-gray-700"
+      >
+        {{ contentWarning }}
+      </div>
+      <div v-if="contentLoading" class="p-2 text-sm text-gray-400">
+        {{ t("acts_guide.loading") }}
+      </div>
+      <template v-if="guide">
         <nav
           class="flex gap-1 overflow-x-auto p-2 border-b border-gray-700"
           :aria-label="t('acts_guide.visits')"
@@ -70,16 +79,32 @@
                 class="flex gap-2 items-start"
               >
                 <input
+                  v-if="item.autoComplete"
                   :id="`acts-guide-${item.id}`"
                   type="checkbox"
                   class="mt-1"
-                  :checked="completedItemIds.includes(item.id)"
+                  :checked="isCompleted(item.id)"
                   :disabled="!activeCharacter || pending || !!storageError"
                   @change="onItemChange(item.id, $event)"
                 />
-                <label :for="`acts-guide-${item.id}`">{{
-                  selectText(item.text, locale)
-                }}</label>
+                <div>
+                  <label
+                    v-if="item.autoComplete"
+                    :for="`acts-guide-${item.id}`"
+                    >{{ selectText(item.text, locale) }}</label
+                  >
+                  <span v-else>{{ selectText(item.text, locale) }}</span>
+                  <span
+                    v-if="itemState(item.id)?.source === 'automatic'"
+                    class="block text-xs text-blue-400"
+                    >{{ t("acts_guide.automatic") }}</span
+                  >
+                  <span
+                    v-if="itemState(item.id)?.source === 'manual-override'"
+                    class="block text-xs text-gray-400"
+                    >{{ t("acts_guide.manual_override") }}</span
+                  >
+                </div>
               </li>
             </ul>
             <p v-if="selectedVisit.notes" class="mt-3 text-sm text-gray-400">
@@ -89,6 +114,13 @@
         </div>
 
         <footer class="flex gap-2 p-2 border-t border-gray-700 text-sm">
+          <button
+            class="px-2 py-1 bg-gray-800 rounded"
+            :disabled="contentLoading"
+            @click="reload"
+          >
+            {{ t("acts_guide.reload") }}
+          </button>
           <button
             class="px-2 py-1 bg-gray-800 rounded"
             :disabled="!activeCharacter || pending || !!storageError"
@@ -145,14 +177,18 @@ const {
   guideZone,
   activeCharacter,
   contentError,
+  contentWarning,
+  contentLoading,
   selectedVisit,
   selectedVisitId,
-  completedItemIds,
+  itemState,
+  isCompleted,
   storageError,
   pending,
   locale,
   selectText,
   init,
+  reload,
   selectVisit,
   setItem,
   resetGuide,

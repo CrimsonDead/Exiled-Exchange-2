@@ -17,6 +17,7 @@ import { HttpProxy } from "./proxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
 import { ActsGuideStore } from "./host-files/ActsGuideStore";
+import { ActsGuideContent } from "./host-files/ActsGuideContent";
 
 if (!app.requestSingleInstanceLock()) {
   app.exit();
@@ -75,6 +76,8 @@ let tray: AppTray;
     const gameLogWatcher = new GameLogWatcher(eventPipe, logger, fileWriter);
     // eslint-disable-next-line no-new
     new ActsGuideStore(eventPipe);
+    // eslint-disable-next-line no-new
+    new ActsGuideContent(eventPipe);
 
     if (process.env.VITE_DEV_SERVER_URL) {
       try {

@@ -1,6 +1,7 @@
 import { createGlobalState } from "@vueuse/core";
-import { readonly, shallowRef } from "vue";
+import { readonly, shallowRef, watch } from "vue";
 import { Host } from "@/web/background/IPC";
+import { AppConfig } from "@/web/Config";
 import { ClientLogEvent } from "@ipc/types";
 import {
   CHARACTER_IDENTITY_PREFIX,
@@ -19,12 +20,31 @@ export const useClientLog = createGlobalState(() => {
   const lastCharacter = shallowRef<string>("");
   const guideZone = shallowRef<{ id: string; sequence: number } | null>(null);
   const activeCharacter = shallowRef<string | null>(null);
+  const lastEvent = shallowRef<ClientLogEvent | null>(null);
   let guideZoneSequence = 0;
   let identityToken: string | null = null;
   let gameStartMillis = 0;
   let logParseVersion = 0; // UPDATE ME IF GAME LOG FORMAT CHANGES, so the default is correct for current game version
 
   let currentDateTime = 0;
+
+  function requestIdentity() {
+    if (activeCharacter.value) return;
+    identityToken ??= `${CHARACTER_IDENTITY_PREFIX}${crypto.randomUUID()}`;
+    Host.sendEvent({
+      name: "CLIENT->MAIN::user-action",
+      payload: { action: "identify-character", text: identityToken },
+    });
+  }
+
+  function cancelIdentityRequest() {
+    if (!identityToken) return;
+    Host.sendEvent({
+      name: "CLIENT->MAIN::user-action",
+      payload: { action: "cancel-identify-character", text: identityToken },
+    });
+    identityToken = null;
+  }
 
   function handleLine(line: string) {
     const wholeLineMatch = line.match(LogRegex);
@@ -34,6 +54,7 @@ export const useClientLog = createGlobalState(() => {
 
     const data = parseClientLogText(text, datetime, millisNum, logParseVersion);
     updateRefsFromData(data);
+    lastEvent.value = data;
     if (data.ts < currentDateTime) {
       console.warn(`time just went backwards: ${data.ts} < ${currentDateTime}`);
     }
@@ -56,13 +77,7 @@ export const useClientLog = createGlobalState(() => {
     if (data.type === ClientLogInfoType.GameStart) {
       gameStartMillis = data.ms;
     } else if (data.type === ClientLogInfoType.LoadingComplete) {
-      if (!activeCharacter.value && !identityToken) {
-        identityToken = `${CHARACTER_IDENTITY_PREFIX}${crypto.randomUUID()}`;
-        Host.sendEvent({
-          name: "CLIENT->MAIN::user-action",
-          payload: { action: "identify-character", text: identityToken },
-        });
-      }
+      requestIdentity();
     } else if (data.type === ClientLogInfoType.LoadZone) {
       guideZone.value = { id: data.zone, sequence: ++guideZoneSequence };
       // ignore town/hideout for purpose of level tracking
@@ -85,7 +100,7 @@ export const useClientLog = createGlobalState(() => {
       data.mapName === "(unknown)"
     ) {
       activeCharacter.value = null;
-      identityToken = null;
+      cancelIdentityRequest();
     } else if (data.type === ClientLogInfoType.CharacterIdentity) {
       if (data.token === identityToken) {
         activeCharacter.value = data.charName;
@@ -100,8 +115,8 @@ export const useClientLog = createGlobalState(() => {
     ) {
       const characterName = data.charName.trim().replace(/^:\s*/, "");
       if (characterName) {
+        cancelIdentityRequest();
         activeCharacter.value = characterName;
-        identityToken = null;
       }
     }
 
@@ -109,6 +124,14 @@ export const useClientLog = createGlobalState(() => {
       console.warn("Millis rolled over");
     }
   }
+
+  if (AppConfig().readClientLog) requestIdentity();
+  watch(
+    () => AppConfig().readClientLog,
+    (enabled) => {
+      if (enabled) requestIdentity();
+    },
+  );
 
   function setPlayerLevel(level: number | "") {
     if (level === "") {
@@ -132,6 +155,7 @@ export const useClientLog = createGlobalState(() => {
     zoneName: readonly(zoneName),
     guideZone: readonly(guideZone),
     activeCharacter: readonly(activeCharacter),
+    lastEvent: readonly(lastEvent),
     setPlayerLevel,
     testOnlyResetGameMillis,
   };

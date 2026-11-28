@@ -1178,7 +1178,7 @@ describe("clientLog", () => {
     expect(log.activeCharacter.value).toBe("Test_Character");
   });
 
-  it("identifies the character from the exact one-time local-chat token", () => {
+  it("retries loading with the same token and stops after exact identification", () => {
     const log = useClientLog();
     const loadingComplete =
       "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds";
@@ -1193,9 +1193,12 @@ describe("clientLog", () => {
           call[0].name === "CLIENT->MAIN::user-action" &&
           call[0].payload.action === "identify-character",
       );
-    expect(identityActions).toHaveLength(1);
+    expect(identityActions).toHaveLength(2);
     const token = (identityActions[0]![0].payload as { text: string }).text;
     expect(token).toMatch(/^Exiled Exchange 2 initialized: [0-9a-f-]{36}$/);
+    expect((identityActions[1]![0].payload as { text: string }).text).toBe(
+      token,
+    );
 
     log.handleLine(
       `2026/11/27 21:49:38 5169000 3ef23348 [INFO Client 10504] Test_Character: ${token}`,
@@ -1211,7 +1214,7 @@ describe("clientLog", () => {
             call[0].name === "CLIENT->MAIN::user-action" &&
             call[0].payload.action === "identify-character",
         ),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
   });
 
   it("ignores ordinary chat, near misses, and stale identity tokens", () => {

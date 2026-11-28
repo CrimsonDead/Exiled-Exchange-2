@@ -15,6 +15,7 @@ This journal records durable project decisions, not routine task activity. Use t
 - SOL-009 — Context-efficient task workflow
 - SOL-010 — Integrated EE2 fork and distribution
 - SOL-011 — Prompt character identity from local chat
+- SOL-012 — Deferred startup character identification
 
 ## Entry format
 
@@ -152,3 +153,14 @@ Add a new entry for each consequential decision. Use sequential IDs and English 
 - **Decision:** After loading completes with unknown identity, send one visible local-chat message, `Exiled Exchange 2 initialized: <cryptographically random UUID>`, through the existing game-input path only while the game is active. Accept only a complete exact match of the outstanding token. Preserve unknown/read-only behavior, exact case-sensitive per-character isolation, existing identity events, and invalidation on return to character selection.
 - **Alternatives:** Guessing identity from other events and adding manual character selection were rejected. Relogin and restart reliability changes remain deferred pending a concrete reproducible case.
 - **Consequences:** Character identity is established promptly without process memory or internal game APIs. Users see one explanatory initialization message per identity lifecycle. The existing parser, export path, XP Tracker, and guide retain their responsibilities. Supersedes SOL-008's limited detection mechanism while retaining its isolation guarantees.
+
+## SOL-012 — Deferred startup character identification
+
+- **Date:** 2026-11-27
+- **Status:** accepted
+- **Source:** user
+- **Related spec:** specs/mvp-1.0.0/specs/010-startup-character-identification.md
+- **Context:** Specification 006 triggers only after loading completes. Starting EE2 inside a zone produces no such event, and a message skipped while the game is inactive leaves an outstanding token that prevents later attempts.
+- **Decision:** Request identity automatically when client-log state initializes and after loading completes. Main coalesces one pending message while the game is inactive and sends it on activation. Reuse the outstanding UUID for later loading retries; cancel unsent delivery after other identity evidence or return to character selection. Do not add a manual button or character entry.
+- **Alternatives:** Manual identification, manual character selection, old-log replay, and unconditional input while the game is inactive were rejected.
+- **Consequences:** Mid-zone startup and inactive-focus startup recover automatically without weakening exact-match identity. Unanswered loading attempts may repeat the visible message while identity remains unknown, but known characters receive no further messages.

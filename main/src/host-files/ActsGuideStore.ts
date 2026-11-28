@@ -1,36 +1,28 @@
 import type { ServerEvents } from "../server";
-import type { ActsGuideOperation, ActsGuideSnapshot } from "../../../ipc/types";
+import type {
+  ActsGuideCompletionSource,
+  ActsGuideOperation,
+  ActsGuideSnapshot,
+} from "../../../ipc/types";
 import { app } from "electron";
 import fs from "fs/promises";
 import path from "path";
 
+interface GuideProgress {
+  items: Record<string, { source: ActsGuideCompletionSource }>;
+}
+
 interface CharacterProgress {
-  guides: Record<string, { completedItemIds: string[] }>;
+  guides: Record<string, GuideProgress>;
 }
 
 interface ChecklistData {
-  schemaVersion: 1;
+  schemaVersion: 2;
   characters: Record<string, CharacterProgress>;
 }
 
-const ITEM_IDS = new Set([
-  "riverbank-miller",
-  "clearfell-encampment-renly",
-  "clearfell-abandoned-stash",
-  "clearfell-beira",
-  "the-grelwood-areagnes-hut",
-  "the-grelwood-waypoint",
-  "the-grelwood-checkpoint",
-  "the-red-vale-obelisks",
-  "clearfell-encampment-renly-reward",
-  "the-grelwood-runic-seals",
-  "the-grelwood-grim-tangle-travel",
-  "the-grim-tangle-return",
-  "clearfell-encampment-una",
-]);
-
 const emptyData = (): ChecklistData => ({
-  schemaVersion: 1,
+  schemaVersion: 2,
   characters: Object.create(null) as Record<string, CharacterProgress>,
 });
 
@@ -48,9 +40,30 @@ function id(value: unknown, kind: string): string {
   return value;
 }
 
+function source(value: unknown): ActsGuideCompletionSource {
+  if (
+    value !== "manual" &&
+    value !== "automatic" &&
+    value !== "manual-override"
+  ) {
+    throw new Error(
+      "Checklist progress contains an invalid completion source.",
+    );
+  }
+  return value;
+}
+
+function emptyGuides(): CharacterProgress["guides"] {
+  return Object.create(null) as CharacterProgress["guides"];
+}
+
+function emptyItems(): GuideProgress["items"] {
+  return Object.create(null) as GuideProgress["items"];
+}
+
 function parseData(input: unknown): ChecklistData {
   const root = object(input);
-  if (root.schemaVersion !== 1) {
+  if (root.schemaVersion !== 1 && root.schemaVersion !== 2) {
     throw new Error("Checklist progress has an unsupported schema version.");
   }
   const data = emptyData();
@@ -59,24 +72,37 @@ function parseData(input: unknown): ChecklistData {
   )) {
     id(characterName, "character");
     const character = object(characterValue);
-    const guides = Object.create(null) as CharacterProgress["guides"];
+    const guides = emptyGuides();
     for (const [guideId, guideValue] of Object.entries(
       object(character.guides),
     )) {
       id(guideId, "guide");
       const guide = object(guideValue);
-      if (!Array.isArray(guide.completedItemIds)) {
-        throw new Error(`Checklist progress for guide ${guideId} is invalid.`);
-      }
-      const completedItemIds = guide.completedItemIds.map((itemId) =>
-        id(itemId, "item"),
-      );
-      if (new Set(completedItemIds).size !== completedItemIds.length) {
-        throw new Error(
-          `Checklist progress for guide ${guideId} has duplicates.`,
+      const items = emptyItems();
+      if (root.schemaVersion === 1) {
+        if (!Array.isArray(guide.completedItemIds)) {
+          throw new Error(
+            `Checklist progress for guide ${guideId} is invalid.`,
+          );
+        }
+        const completedItemIds = guide.completedItemIds.map((itemId) =>
+          id(itemId, "item"),
         );
+        if (new Set(completedItemIds).size !== completedItemIds.length) {
+          throw new Error(
+            `Checklist progress for guide ${guideId} has duplicates.`,
+          );
+        }
+        for (const itemId of completedItemIds) {
+          items[itemId] = { source: "manual" };
+        }
+      } else {
+        for (const [itemId, itemValue] of Object.entries(object(guide.items))) {
+          id(itemId, "item");
+          items[itemId] = { source: source(object(itemValue).source) };
+        }
       }
-      guides[guideId] = { completedItemIds };
+      guides[guideId] = { items };
     }
     data.characters[characterName] = { guides };
   }
@@ -125,7 +151,7 @@ export class ActsGuideStore {
       requestId: operation.requestId,
       characterName: operation.characterName,
       guideId: operation.guideId,
-      completedItemIds: [] as string[],
+      items: [],
     };
     const error = operationError ?? this.error;
     if (error) return { ...base, status: "error", message: error };
@@ -146,7 +172,10 @@ export class ActsGuideStore {
     return {
       ...base,
       status: "ready",
-      completedItemIds: [...(guide?.completedItemIds ?? [])],
+      items: Object.entries(guide?.items ?? {}).map(([itemId, item]) => ({
+        id: itemId,
+        source: item.source,
+      })),
     };
   }
 
@@ -158,20 +187,19 @@ export class ActsGuideStore {
       if (operation.characterName !== null)
         id(operation.characterName, "character");
       if (operation.action === "set-item") {
-        if (!operation.characterName || !ITEM_IDS.has(operation.itemId)) {
+        if (!operation.characterName) {
           throw new Error("Invalid checklist mutation.");
         }
+        id(operation.itemId, "item");
+        source(operation.source);
         await this.mutate((data) => {
           const character = (data.characters[operation.characterName!] ??= {
-            guides: Object.create(null) as CharacterProgress["guides"],
+            guides: emptyGuides(),
           });
           const guide = (character.guides[operation.guideId] ??= {
-            completedItemIds: [],
+            items: emptyItems(),
           });
-          const itemIds = new Set(guide.completedItemIds);
-          if (operation.completed) itemIds.add(operation.itemId);
-          else itemIds.delete(operation.itemId);
-          guide.completedItemIds = [...itemIds];
+          guide.items[operation.itemId] = { source: operation.source };
         });
       } else if (operation.action === "reset-guide") {
         if (!operation.characterName) throw new Error("Character is unknown.");

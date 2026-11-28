@@ -1,7 +1,18 @@
 export type LocalizedText = Record<string, string> & { en: string };
 
+export type AutoCompleteRule =
+  | {
+      event: "permanent-bonus";
+      permanentBonus: string;
+      zone?: string;
+    }
+  | {
+      event: "load-zone";
+      zone: string;
+    };
+
 export interface RawGuide {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   id: string;
   title: LocalizedText;
   zones: Array<{ id: string; aliases: string[]; title: LocalizedText }>;
@@ -9,7 +20,11 @@ export interface RawGuide {
     id: string;
     zoneId: string;
     title?: LocalizedText;
-    items: Array<{ id: string; text: LocalizedText }>;
+    items: Array<{
+      id: string;
+      text: LocalizedText;
+      autoComplete?: AutoCompleteRule;
+    }>;
     notes?: LocalizedText;
   }>;
 }
@@ -50,13 +65,55 @@ function unique(id: string, ids: Set<string>, path: string): void {
   ids.add(id);
 }
 
+function automaticRule(
+  value: unknown,
+  path: string,
+  schemaVersion: 1 | 2,
+  errors: string[],
+): AutoCompleteRule | undefined {
+  if (value === undefined) return undefined;
+  try {
+    if (schemaVersion !== 2) {
+      throw new Error(`${path}: autoComplete requires schemaVersion 2`);
+    }
+    const rule = record(value, path);
+    if (rule.event === "permanent-bonus") {
+      return {
+        event: rule.event,
+        permanentBonus: text(rule.permanentBonus, `${path}.permanentBonus`),
+        zone:
+          rule.zone === undefined ? undefined : text(rule.zone, `${path}.zone`),
+      };
+    }
+    if (rule.event === "load-zone") {
+      return {
+        event: rule.event,
+        zone: text(rule.zone, `${path}.zone`),
+      };
+    }
+    throw new Error(`${path}.event: unsupported automatic event`);
+  } catch (error) {
+    errors.push(String(error));
+    return undefined;
+  }
+}
+
 export function validateGuide(value: unknown): RawGuide {
+  return validateGuideDetailed(value).guide;
+}
+
+export function validateGuideDetailed(value: unknown): {
+  guide: RawGuide;
+  errors: string[];
+} {
   const input = record(value, "act-01.json");
   const id = text(input.id, "act-01.json.id");
   const context = `act-01.json (guide "${id}")`;
-  if (input.schemaVersion !== 1) {
+  if (input.schemaVersion !== 1 && input.schemaVersion !== 2) {
     throw new Error(`${context}: unsupported schemaVersion`);
   }
+  const schemaVersion = input.schemaVersion;
+  const errors: string[] = [];
 
   const zoneIds = new Set<string>();
   const zones = array(input.zones, `${context}.zones`).map((entry, index) => {
@@ -89,7 +146,16 @@ export function validateGuide(value: unknown): RawGuide {
         const item = record(itemEntry, itemPath);
         const itemId = text(item.id, `${itemPath}.id`);
         unique(itemId, itemIds, itemPath);
-        return { id: itemId, text: localized(item.text, `${itemPath}.text`) };
+        return {
+          id: itemId,
+          text: localized(item.text, `${itemPath}.text`),
+          autoComplete: automaticRule(
+            item.autoComplete,
+            `${itemPath}.autoComplete`,
+            schemaVersion,
+            errors,
+          ),
+        };
       });
       return {
         id: visitId,
@@ -108,11 +174,14 @@ export function validateGuide(value: unknown): RawGuide {
   );
 
   return {
-    schemaVersion: 1,
-    id,
-    title: localized(input.title, `${context}.title`),
-    zones,
-    visits,
+    guide: {
+      schemaVersion,
+      id,
+      title: localized(input.title, `${context}.title`),
+      zones,
+      visits,
+    },
+    errors,
   };
 }
 

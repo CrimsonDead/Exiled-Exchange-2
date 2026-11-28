@@ -89,7 +89,8 @@ Deferred discoveries belong in `TODO.md`. Changes to this scope require explicit
 | Legacy 4. Manual persistence/reset               | [004 — Manual checklist persistence and reset](specs/done-004-manual-checklist-persistence-and-reset.md)               | Legacy done |
 | 1. Fork migration and integrated baseline        | [005 — EE2 fork migration](specs/done-005-ee2-fork-migration.md)                                                       | Done        |
 | 2. Prompt character identity                     | [006 — Prompt character identity](specs/done-006-prompt-character-identity.md)                                           | Done        |
-| 3. Evidence-based automatic completion           | [007 — Evidence-based automatic completion](specs/007-evidence-based-automatic-completion.md)                          | Draft       |
+| 2.1 Startup character identification             | [010 — Startup character identification](specs/010-startup-character-identification.md)                                  | In progress |
+| 3. Evidence-based automatic completion           | [007 — Evidence-based automatic completion](specs/007-evidence-based-automatic-completion.md)                          | In progress |
 | 4. Local diagrams                                | [008 — Local diagrams](specs/008-local-diagrams.md)                                                                    | Draft       |
 | 5. Stabilization and fork release validation     | [009 — MVP stabilization and fork release](specs/009-mvp-stabilization-and-fork-release.md)                            | Draft       |
 

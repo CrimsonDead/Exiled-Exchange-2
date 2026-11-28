@@ -97,7 +97,9 @@ export type IpcEvent =
   | IpcWriteToFile
   | IpcReparseLog
   | IpcActsGuideOperation
-  | IpcActsGuideState;
+  | IpcActsGuideState
+  | IpcActsGuideContentRequest
+  | IpcActsGuideContentResponse;
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -226,7 +228,7 @@ type IpcUserAction = Event<
       text: string;
     }
   | {
-      action: "identify-character";
+      action: "identify-character" | "cancel-identify-character";
       text: string;
     }
 >;
@@ -250,6 +252,16 @@ type IpcWriteToFile = Event<
     }
 >;
 
+export type ActsGuideCompletionSource =
+  | "manual"
+  | "automatic"
+  | "manual-override";
+
+export type ActsGuideItemState = {
+  id: string;
+  source: ActsGuideCompletionSource;
+};
+
 export type ActsGuideOperation = {
   requestId: number;
   characterName: string | null;
@@ -257,7 +269,11 @@ export type ActsGuideOperation = {
 } & (
   | { action: "load" | "reset-character" | "reset-all" }
   | { action: "reset-guide" }
-  | { action: "set-item"; itemId: string; completed: boolean }
+  | {
+      action: "set-item";
+      itemId: string;
+      source: ActsGuideCompletionSource;
+    }
 );
 
 export type ActsGuideSnapshot = {
@@ -265,7 +281,17 @@ export type ActsGuideSnapshot = {
   status: "waiting" | "ready" | "error";
   characterName: string | null;
   guideId: string;
-  completedItemIds: string[];
+  items: ActsGuideItemState[];
+  message?: string;
+};
+
+export type ActsGuideContentRequest = {
+  requestId: number;
+};
+
+export type ActsGuideContentResponse = {
+  requestId: number;
+  content: unknown | null;
   message?: string;
 };
 
@@ -277,6 +303,16 @@ type IpcActsGuideOperation = Event<
 type IpcActsGuideState = Event<
   "MAIN->CLIENT::acts-guide-state",
   ActsGuideSnapshot
+>;
+
+type IpcActsGuideContentRequest = Event<
+  "CLIENT->MAIN::acts-guide-content-request",
+  ActsGuideContentRequest
+>;
+
+type IpcActsGuideContentResponse = Event<
+  "MAIN->CLIENT::acts-guide-content-response",
+  ActsGuideContentResponse
 >;
 
 export type ClientLogEvent =

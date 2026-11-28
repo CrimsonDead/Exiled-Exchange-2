@@ -1,58 +1,72 @@
 # 007 — Evidence-based automatic checklist completion
 
-- **Status:** draft
+- **Status:** in-progress
 - **Created:** 2026-11-27
-- **Approved:** pending
+- **Approved:** 2026-11-27
 - **Completed:** pending
 - **MVP stage:** 3
 
 ## 1. Goal and scope
 
-Add validated automatic rules for selected Act 1 checklist items in the integrated EE2 widget. An item completes automatically only when an existing, sufficiently specific client-log event proves the configured condition. Manual completion remains universally available and completion source is visible and persisted.
+Add user-editable, declarative automatic completion to the integrated Act 1 guide. A configured item completes only when a supported parsed client-log event proves its condition. The bundled guide remains the default, while an optional local replacement lets the user change guidance and rule assignments without modifying EE2.
 
-Start with the smallest useful rule/content set justified by verified events. Do not claim generic quest, boss, pickup, chest, or dialogue detection without evidence.
+The initial bundled rules cover Beira's verified cold-resistance reward and arrival in The Grim Tangle. All other bundled items are non-checklist guidance. Support exactly `permanent-bonus` and `load-zone` rules initially; do not infer generic quest, boss, pickup, chest, dialogue, waypoint, checkpoint, or portal completion.
 
 ## 2. Functional behavior
 
-- Guide items may declare an optional automatic rule referencing stable event/condition data.
-- A matching event marks the item automatic; a similar event missing a required zone, NPC, bonus, node, level, or other configured value does nothing.
-- Manual and automatic completion are distinguishable in the UI and saved state. The user can manually complete/uncomplete every item; specification approval must confirm whether manual uncompletion of an automatic item suppresses later identical replay or merely clears it until new evidence.
-- Duplicate/replayed events are idempotent. Older or out-of-order events cannot overwrite newer character/guide state.
-- Character switching, reset, damaged persistence, and unknown identity retain the baseline guarantees. Automatic events never enable editing or apply marks to an unknown character.
-- Invalid rules produce actionable content errors without crashing EE2 or disabling manual browsing.
+- The bundled guide remains `renderer/public/data/acts-guide/act-01.json`. An optional `apt-data/acts-guide/act-01.json` under EE2's user-data directory replaces it completely; there is no merge.
+- Missing override uses the bundled guide. Malformed/unreadable JSON reports its path and error and falls back to the bundled guide. Guide content loads at startup and on an explicit reload action; filesystem watching is not included.
+- Guide schema version 2 adds optional item `autoComplete` rules. Version 1 remains accepted. Supported rules are discriminated by `event`:
+  - `permanent-bonus`: exact `permanentBonus`, optional `zone`; active character must exactly match the event character after the parser's existing normalization.
+  - `load-zone`: exact `zone`, matched case-insensitively against the configured guide zone ID or aliases.
+- No executable scripts, arbitrary regular expressions, generic expression language, remote rules, or new parser events are allowed.
+- Users may edit text, translations, visits, ordering, IDs, and supported rules. Stable item IDs preserve progress. Unknown saved item IDs are retained and ignored by content that no longer uses them.
+- Only items with valid `autoComplete` rules display checkboxes. Other items are plain guidance and have no manual completion state. Automatic items remain manually checkable and uncheckable.
+- Completion sources are `manual`, `automatic`, and persisted `manual-override`. Automatic evidence fills an empty state and is idempotent. Manual completion remains manual; manual uncompletion stores `manual-override` and suppresses later identical evidence until reset.
+- Automatic events never establish identity or modify an unknown character. Duplicate/replayed events do not undo manual choices or cross character/guide boundaries.
+- Invalid item rules produce guide/item/path-specific warnings, remove only that item's checkbox/automation, and leave its text browsable. Structural content errors use the bundled fallback when an override is involved.
 
 ### Non-goals
 
-- No OCR, memory reading, image recognition, generic quest inference, remote scripts, user-authored executable rules, or new log parser events unless separately approved under specification 006 boundaries.
-- No automatic reset, route optimization, archived sessions, or rule editor UI.
+- No OCR, memory reading, image recognition, generic quest inference, rule editor UI, import/export UI, automatic file watching, or automatic reset.
+- No new log parser events. Additional event types require separate demonstrated evidence and approval.
 
 ## 3. Technical approach
 
-- Extend `renderer/src/web/acts-guide/content/act-01.json` and the guide validator with a small discriminated rule schema using existing `ipc/types.ts` event names and stable fields.
-- Put pure rule evaluation in the guide module, outside Vue and the shared parser. Pass validated parsed events from `useClientLog()` into guide state.
-- Extend the main-owned checklist schema/version with explicit completion source and deliberate migration of existing boolean/item-ID progress. Preserve unknown-field tolerance and non-destructive validation.
-- Route automatic and manual changes through the same narrow validated store operations. Serialize mutations and prevent stale async responses after switches/resets.
-- Use only verified event payloads from EE2's parser; add focused tests for each configured guide item and insufficient near-match events.
+- Extend the IPC contracts with a narrow custom-content request/response. Main reads only the fixed override filename under `app.getPath("userData")/apt-data/acts-guide/`; no arbitrary path access is exposed. Renderer fetches and validates the bundled fallback.
+- Extend `renderer/src/web/acts-guide/guide.ts` with schema 2 validation and nonfatal per-item rule diagnostics. Keep structural validation fatal for the selected content source.
+- Add a pure rule evaluator in the guide module. Expose newly parsed events from `useClientLog()` after its existing state updates, then evaluate them in `useActsGuide()` with active character and current guide zone context.
+- Add the two initial rules to bundled Act 1 content. Use exact verified bonus text `+10% to [Resistances|Cold Resistance].` in `g1_2`, and `load-zone` for `g1_6`.
+- Migrate `ActsGuideStore` persistence from schema 1 `completedItemIds` to schema 2 per-item source records. Existing IDs migrate as `manual`, never retroactively automatic. Accept schema 1 and 2, preserve unknown fields' existing tolerance where practical, retain unknown item IDs, and remove the hard-coded bundled item whitelist.
+- Route manual and automatic changes through the existing serialized store operation. Keep request IDs and character/guide switching protections. Return explicit item sources in snapshots.
+- Update the widget to distinguish guidance from checklist items, display source/override warnings, and provide a reload-guide action.
+- Document the override location, schema, stable IDs, supported rules, and fallback behavior in the user guide.
 
-Work order: choose and approve concrete initial item/event mappings; implement schema/migration and pure evaluator; coordinate persisted mutations; add source UI; run replay, identity, reset, persistence, and full fork regression checks.
+Work order: content IPC and validation; pure evaluator and bundled rules; persistence migration and state/UI; focused tests; full fork checks and packaged verification.
 
 ## 4. Acceptance and verification
 
-- [ ] Every configured rule is represented by focused sufficient/insufficient event tests and matches only its intended item.
-- [ ] Automatic and manual completion sources survive restart and are visibly distinguishable.
-- [ ] Manual completion/uncompletion remains available for every item, with replay behavior explicitly tested according to the approved decision.
-- [ ] Duplicate, delayed, and out-of-order events do not create unintended changes or cross character/guide boundaries.
-- [ ] Invalid rules identify their guide/item/path and remain nonfatal; unknown compatible fields do not crash loading.
-- [ ] Existing progress migrates without loss or false automatic attribution; reset and damaged-data behavior remain intact.
-- [ ] Full fork checks and packaging pass; real-game validation covers each initial automatic rule and a manual override.
+- [ ] Missing, valid, malformed, and unreadable overrides follow the specified bundled/custom behavior; reload picks up an edited replacement without arbitrary file access.
+- [x] Both bundled rules have focused sufficient/insufficient tests. Beira requires exact character, bonus, and zone; arrival matches only The Grim Tangle.
+- [x] A custom valid rule on a custom item works; invalid rules identify their item/path and remain nonfatal.
+- [ ] Only automatic items have checkboxes. Manual, automatic, and manual-override states survive restart and are visibly distinguishable. Automated IPC/source tests pass; visual and restart validation remains.
+- [x] Duplicate/replayed events are idempotent; manual override suppresses re-completion until reset. Unknown identity and character switching retain baseline isolation.
+- [ ] Schema 1 progress migrates without loss or false automatic attribution; unknown IDs and reset/damaged-data behavior remain intact.
+- [ ] Existing client-log consumers and guide tests pass, followed by full fork checks and packaging. Focused checks, builds, lint, and packaging pass; the full renderer run has only the pre-existing TODO-006 failure.
+- [ ] Real-game validation covers Beira, The Grim Tangle arrival, manual override, and a user-edited guide reload.
 
 ## 5. Decisions and dependencies
 
-- Depends on specifications 005 and, for any newly required evidence, 006.
-- Reuses `SOL-004`, `SOL-011`, `SOL-010`, and the integrated store/content modules.
-- Blocking decision before approval: select the concrete initial item-to-event mappings and manual-uncompletion/replay semantics from verified guide content. No automatic behavior is authorized by this draft alone.
-- Open questions: none beyond that explicit content/product decision.
+- Approved by the user on 2026-11-27, including checkbox removal from non-automatic items and editable declarative rules.
+- The bundled default includes Beira and The Grim Tangle arrival. Arrival deliberately proves destination, not checkpoint usage.
+- Manual uncompletion persists as `manual-override`; later identical evidence does not restore the check until reset.
+- Depends on specifications 005 and 006 and reuses SOL-004, SOL-010, and SOL-011.
+- Main-process automated persistence tests remain limited by the deferred test-runner decision in TODO-004; use renderer tests and real persistence verification without adding a new dependency.
 
 ## Completion report
 
-Pending implementation, verification, and explicit user approval.
+Implementation completed on 2026-11-27: fixed-path custom content loading and reload, schema 2 declarative rules, two bundled automatic items, explicit completion sources with schema 1 migration, manual override, checkbox-free guidance, localization, tests, and user documentation.
+
+Verified: 14 focused Acts Guide tests; main/renderer type checks, lint, and production builds; Windows NSIS and portable packaging. Full renderer result after specification 010: 545 passed, 2 skipped, and the previously recorded unrelated TODO-006 full-campaign assertion failure.
+
+Pending: real-game Beira and Grim Tangle events, manual override, custom-guide reload, visual/restart persistence validation, and explicit user approval. The specification remains in progress until those checks pass.

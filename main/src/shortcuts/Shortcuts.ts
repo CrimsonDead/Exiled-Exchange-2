@@ -27,6 +27,7 @@ export class Shortcuts {
   private logKeys = false;
   private areaTracker: WidgetAreaTracker;
   private clipboard: HostClipboard;
+  private pendingIdentityMessage: string | null = null;
 
   static async create(
     logger: Logger,
@@ -63,6 +64,7 @@ export class Shortcuts {
         if (isActive === this.poeWindow.isActive) {
           if (isActive) {
             this.register();
+            this.flushIdentityMessage();
           } else {
             this.unregister();
           }
@@ -74,12 +76,11 @@ export class Shortcuts {
       if (e.action === "stash-search") {
         stashSearch(e.text, this.clipboard, this.overlay);
       } else if (e.action === "identify-character") {
-        if (this.poeWindow.isActive) {
-          typeInChat(e.text, true, this.clipboard);
-        } else {
-          this.logger.write(
-            "info [Shortcuts] Character identity message skipped because the game is not active",
-          );
+        this.pendingIdentityMessage = e.text;
+        this.flushIdentityMessage();
+      } else if (e.action === "cancel-identify-character") {
+        if (this.pendingIdentityMessage === e.text) {
+          this.pendingIdentityMessage = null;
         }
       }
     });
@@ -109,6 +110,13 @@ export class Shortcuts {
         }
       }
     });
+  }
+
+  private flushIdentityMessage() {
+    if (!this.poeWindow.isActive || !this.pendingIdentityMessage) return;
+    const message = this.pendingIdentityMessage;
+    this.pendingIdentityMessage = null;
+    typeInChat(message, true, this.clipboard);
   }
 
   updateDelay(delay: number) {
