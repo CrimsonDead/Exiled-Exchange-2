@@ -16,7 +16,7 @@ function actions(action: "identify-character" | "cancel-identify-character") {
 
 describe("client-log startup identity", () => {
   it("requests at initialization and cancels stale pending tokens", async () => {
-    setupTests({ readClientLog: true });
+    setupTests({ readClientLog: true, actsGuideExtended: true });
     await init("en");
     vi.clearAllMocks();
     const log = useClientLog();

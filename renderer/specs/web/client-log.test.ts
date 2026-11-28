@@ -1152,7 +1152,33 @@ describe("clientLog", () => {
     }
   });
 
+  it("keeps zone tracking without character features by default", () => {
+    const log = useClientLog();
+    log.handleLine(
+      '2025/09/11 18:21:43 167690796 f0c29dd2 [DEBUG Client 438888] Generating level 2 area "G1_2" with seed 1',
+    );
+    log.handleLine(
+      "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (Clearfell) Duration = 1.66392 seconds",
+    );
+    log.handleLine(
+      "2025/09/11 18:24:03 167830843 3ef232c2 [INFO Client 438888] : Test_Character (Mercenary) is now level 16",
+    );
+
+    expect(log.guideZone.value?.id).toBe("g1_2");
+    expect(log.activeCharacter.value).toBeNull();
+    expect(
+      vi
+        .mocked(Host.sendEvent)
+        .mock.calls.filter(
+          (call) =>
+            call[0].name === "CLIENT->MAIN::user-action" &&
+            call[0].payload.action === "identify-character",
+        ),
+    ).toHaveLength(0);
+  });
+
   it("tracks guide zones independently and normalizes character identity", () => {
+    setupTests({ actsGuideExtended: true });
     const log = useClientLog();
     expect(log.guideZone.value).toBeNull();
     expect(log.activeCharacter.value).toBeNull();
@@ -1179,6 +1205,7 @@ describe("clientLog", () => {
   });
 
   it("retries loading with the same token and stops after exact identification", () => {
+    setupTests({ actsGuideExtended: true });
     const log = useClientLog();
     const loadingComplete =
       "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds";
@@ -1218,6 +1245,7 @@ describe("clientLog", () => {
   });
 
   it("ignores ordinary chat, near misses, and stale identity tokens", () => {
+    setupTests({ actsGuideExtended: true });
     const log = useClientLog();
     log.handleLine(
       "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds",
@@ -1252,6 +1280,7 @@ describe("clientLog", () => {
   });
 
   it("clears identity at character selection and permits one new token", () => {
+    setupTests({ actsGuideExtended: true });
     const log = useClientLog();
     log.handleLine(
       "2026/11/27 21:49:37 5168906 4cba6a95 [INFO Client 10504] [LOADING SCREEN] (The Riverbank) Duration = 1.66392 seconds",

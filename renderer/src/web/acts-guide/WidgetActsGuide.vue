@@ -63,13 +63,19 @@
                   : selectText(zoneTitle(selectedVisit.zoneId)!, locale)
               }}
             </h3>
-            <p v-if="!activeCharacter" class="mb-2 text-sm text-yellow-500">
+            <p
+              v-if="extended && !activeCharacter"
+              class="mb-2 text-sm text-yellow-500"
+            >
               {{ t("acts_guide.unknown_character") }}
             </p>
-            <p v-if="storageError" class="mb-2 text-sm text-red-500">
+            <p
+              v-if="extended && storageError"
+              class="mb-2 text-sm text-red-500"
+            >
               {{ storageError }}
             </p>
-            <p v-if="pending" class="mb-2 text-sm text-gray-400">
+            <p v-if="extended && pending" class="mb-2 text-sm text-gray-400">
               {{ t("acts_guide.saving") }}
             </p>
             <ul class="space-y-2">
@@ -79,7 +85,7 @@
                 class="flex gap-2 items-start"
               >
                 <input
-                  v-if="item.autoComplete"
+                  v-if="extended && item.autoComplete"
                   :id="`acts-guide-${item.id}`"
                   type="checkbox"
                   class="mt-1"
@@ -89,18 +95,23 @@
                 />
                 <div>
                   <label
-                    v-if="item.autoComplete"
+                    v-if="extended && item.autoComplete"
                     :for="`acts-guide-${item.id}`"
                     >{{ selectText(item.text, locale) }}</label
                   >
                   <span v-else>{{ selectText(item.text, locale) }}</span>
                   <span
-                    v-if="itemState(item.id)?.source === 'automatic'"
+                    v-if="
+                      extended && itemState(item.id)?.source === 'automatic'
+                    "
                     class="block text-xs text-blue-400"
                     >{{ t("acts_guide.automatic") }}</span
                   >
                   <span
-                    v-if="itemState(item.id)?.source === 'manual-override'"
+                    v-if="
+                      extended &&
+                      itemState(item.id)?.source === 'manual-override'
+                    "
                     class="block text-xs text-gray-400"
                     >{{ t("acts_guide.manual_override") }}</span
                   >
@@ -122,6 +133,7 @@
             {{ t("acts_guide.reload") }}
           </button>
           <button
+            v-if="extended"
             class="px-2 py-1 bg-gray-800 rounded"
             :disabled="!activeCharacter || pending || !!storageError"
             @click="confirmResetGuide"
@@ -129,6 +141,7 @@
             {{ t("acts_guide.reset_guide") }}
           </button>
           <button
+            v-if="extended"
             class="px-2 py-1 bg-gray-800 rounded"
             :disabled="!activeCharacter || pending || !!storageError"
             @click="confirmResetCharacter"
@@ -176,6 +189,7 @@ const {
   guide,
   guideZone,
   activeCharacter,
+  extended,
   contentError,
   contentWarning,
   contentLoading,

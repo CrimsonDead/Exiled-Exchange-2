@@ -154,10 +154,11 @@ export interface Config {
   alphas: Array<"library">;
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
+  actsGuideExtended: boolean;
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 36,
+  configVersion: 37,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -230,6 +231,7 @@ export const defaultConfig = (): Config => ({
   alphas: [],
   tipsFrequency: TipsFrequency.Normal,
   readClientLog: false, // default to false, opt-in only
+  actsGuideExtended: false,
 });
 
 function upgradeConfig(_config: Config): Config {
@@ -693,6 +695,10 @@ function upgradeConfig(_config: Config): Config {
       });
     }
     config.configVersion = 36;
+  }
+  if (config.configVersion < 37) {
+    config.actsGuideExtended = false;
+    config.configVersion = 37;
   }
   /* eslint-enable */
 

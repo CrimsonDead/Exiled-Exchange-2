@@ -35,6 +35,7 @@ export const useActsGuide = createGlobalState(() => {
 
   const selectedVisit = shallowRef<RawGuide["visits"][number] | null>(null);
   const locale = computed(() => AppConfig().language);
+  const extended = computed(() => AppConfig().actsGuideExtended);
 
   function selectVisit(id: string) {
     selectedVisitId.value = id;
@@ -47,6 +48,7 @@ export const useActsGuide = createGlobalState(() => {
     itemId = "",
     source: ActsGuideCompletionSource = "manual",
   ) {
+    if (!extended.value) return;
     const id = ++requestId;
     pending.value = true;
     storageError.value = "";
@@ -143,9 +145,19 @@ export const useActsGuide = createGlobalState(() => {
   }
 
   watch(activeCharacter, () => {
+    if (!extended.value) return;
     items.value = [];
     stateStatus.value = "waiting";
     if (initialized && guide.value) send("load");
+  });
+
+  watch(extended, (enabled) => {
+    requestId++;
+    pending.value = false;
+    items.value = [];
+    storageError.value = "";
+    stateStatus.value = "waiting";
+    if (enabled && initialized && guide.value) send("load");
   });
 
   watch(guideZone, (zone) => {
@@ -156,6 +168,7 @@ export const useActsGuide = createGlobalState(() => {
 
   watch(lastEvent, (event) => {
     if (
+      !extended.value ||
       !event ||
       !guide.value ||
       !activeCharacter.value ||
@@ -197,6 +210,7 @@ export const useActsGuide = createGlobalState(() => {
     pending,
     guideZone,
     activeCharacter,
+    extended,
     locale,
     selectText,
     init,

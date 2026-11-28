@@ -29,7 +29,7 @@ export const useClientLog = createGlobalState(() => {
   let currentDateTime = 0;
 
   function requestIdentity() {
-    if (activeCharacter.value) return;
+    if (!AppConfig().actsGuideExtended || activeCharacter.value) return;
     identityToken ??= `${CHARACTER_IDENTITY_PREFIX}${crypto.randomUUID()}`;
     Host.sendEvent({
       name: "CLIENT->MAIN::user-action",
@@ -102,16 +102,17 @@ export const useClientLog = createGlobalState(() => {
       activeCharacter.value = null;
       cancelIdentityRequest();
     } else if (data.type === ClientLogInfoType.CharacterIdentity) {
-      if (data.token === identityToken) {
+      if (AppConfig().actsGuideExtended && data.token === identityToken) {
         activeCharacter.value = data.charName;
         identityToken = null;
       }
     }
 
     if (
-      data.type === ClientLogInfoType.LevelUp ||
-      data.type === ClientLogInfoType.PermanentBonus ||
-      data.type === ClientLogInfoType.PlayerDeath
+      AppConfig().actsGuideExtended &&
+      (data.type === ClientLogInfoType.LevelUp ||
+        data.type === ClientLogInfoType.PermanentBonus ||
+        data.type === ClientLogInfoType.PlayerDeath)
     ) {
       const characterName = data.charName.trim().replace(/^:\s*/, "");
       if (characterName) {
@@ -130,6 +131,17 @@ export const useClientLog = createGlobalState(() => {
     () => AppConfig().readClientLog,
     (enabled) => {
       if (enabled) requestIdentity();
+    },
+  );
+  watch(
+    () => AppConfig().actsGuideExtended,
+    (enabled) => {
+      if (enabled) {
+        if (AppConfig().readClientLog) requestIdentity();
+      } else {
+        activeCharacter.value = null;
+        cancelIdentityRequest();
+      }
     },
   );
 

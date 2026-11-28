@@ -33,8 +33,8 @@ const bonusLine =
   "2026/04/26 09:52:05 1786669562 3ef232c2 [INFO Client 443804] : Test Character has received +10% to [Resistances|Cold Resistance].";
 
 describe("Acts Guide state", () => {
-  it("routes evidence through IPC and preserves manual override on replay", async () => {
-    setupTests();
+  it("routes extended evidence through IPC and preserves manual override on replay", async () => {
+    setupTests({ actsGuideExtended: true });
     await init("en");
     vi.clearAllMocks();
     const clientLog = useClientLog();

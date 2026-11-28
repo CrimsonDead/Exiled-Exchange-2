@@ -6,11 +6,11 @@ Acts Guide is an overlay widget in the maintained Exiled Exchange 2 fork. It use
 
 Enable Client Log reading in EE2's Leveling settings and configure the game's `Client.txt` path. Open **Guide** from the EE2 widget menu. The single widget can be shown, hidden, and positioned like other EE2 widgets. Existing users receive it through configuration migration; it cannot be deleted.
 
-The settings window's **Acts Guide** entry shows the detected zone and character and contains the all-character recovery action. Save/Cancel in EE2 settings does not control checklist progress: checklist changes save immediately.
+The settings window's **Acts Guide** entry shows the detected zone. Character details and the all-character recovery action appear only in extended mode. Save/Cancel in EE2 settings does not control checklist progress: checklist changes save immediately.
 
 ## Navigate Act 1
 
-The bundled guide contains nine ordered visits and thirteen guidance items. Two items have checkboxes and evidence-based automatic completion; the other items are plain guidance. Use the numbered buttons to browse visits, including repeated visits to the same zone. Guide text uses the EE2 language when available and falls back to English per field.
+The bundled guide contains nine ordered visits and thirteen guidance items. By default every item is plain guidance. In extended mode, two items have checkboxes and evidence-based automatic completion. Use the numbered buttons to browse visits, including repeated visits to the same zone. Guide text uses the EE2 language when available and falls back to English per field.
 
 Until a new zone event arrives, the current zone is unknown and the first visit is selected. Entering a known zone automatically selects its first matching visit, including towns and repeated entries. Manual selection never changes the detected zone; the next zone event resumes automatic selection. A zone without a matching guide is identified explicitly while manual browsing remains available.
 
@@ -20,7 +20,7 @@ Invalid or unavailable bundled content produces a visible error without preventi
 
 To replace the bundled content, create `apt-data/acts-guide/act-01.json` under EE2's application data directory. **Open config folder** opens the parent `apt-data` directory. Copy the bundled `renderer/public/data/acts-guide/act-01.json` as a starting point. The custom file replaces the bundled guide completely; the files are not merged. Use **Reload guide** after editing it. A missing file uses the bundled guide, while malformed or unreadable custom content shows a warning and falls back to it.
 
-Keep an item's `id` unchanged when editing its text to preserve progress. New items need unique IDs. Unknown saved IDs are retained if an item is temporarily removed. Guide schema version 2 supports an optional `autoComplete` object; items without it have no checkbox. Only these declarative rules are supported:
+Keep an item's `id` unchanged when editing its text to preserve progress. New items need unique IDs. Unknown saved IDs are retained if an item is temporarily removed. Guide schema version 2 supports an optional `autoComplete` object; items without it have no checkbox. These rules and their checkboxes are active only in extended mode. Only these declarative rules are supported:
 
 ```json
 "autoComplete": {
@@ -32,9 +32,19 @@ Keep an item's `id` unchanged when editing its text to preserve progress. New it
 
 `zone` is optional for `permanent-bonus`. Character matching always uses the active character. Arrival rules require a zone and use `{"event":"load-zone","zone":"g1_6"}`. Zone IDs and aliases are case-insensitive. Scripts, arbitrary expressions, and custom parser events are not supported. An invalid rule shows its item/path in a warning and removes only that item's checkbox; its text remains readable.
 
+## Enable extended mode
+
+Character identification, checklists, saved per-character progress, resets, and automatic completion are disabled by default. To enable all of them, close EE2 and edit `apt-data/config.json` under EE2's application data directory. Add or change this top-level property, then start EE2 again:
+
+```json
+"actsGuideExtended": true
+```
+
+There is deliberately no toggle in the widget or settings interface. Set the property to `false` to return to zone-based guidance without deleting saved progress. Existing configurations migrate with extended mode disabled.
+
 ## Complete and reset checklist items
 
-When Client Log reading is enabled and the active character is unknown, EE2 automatically requests identity at startup and after a zone finishes loading. This also works when EE2 starts in the middle of a zone. EE2 sends one visible local-chat message: `Exiled Exchange 2 initialized: <unique code>`. If the game is inactive, one message remains pending until the game becomes active. The character name on that exact response identifies the active character. An unanswered loading attempt may retry the same code; identified characters receive no further messages. Returning to character selection permits a new code for the next character. Newly parsed level-up, permanent-bonus, and player-death events also identify the character and cancel an unsent request.
+The behavior in this section applies only when extended mode is enabled. When Client Log reading is enabled and the active character is unknown, EE2 automatically requests identity at startup and after a zone finishes loading. This also works when EE2 starts in the middle of a zone. EE2 sends one visible local-chat message: `Exiled Exchange 2 initialized: <unique code>`. If the game is inactive, one message remains pending until the game becomes active. The character name on that exact response identifies the active character. An unanswered loading attempt may retry the same code; identified characters receive no further messages. Returning to character selection permits a new code for the next character. Newly parsed level-up, permanent-bonus, and player-death events also identify the character and cancel an unsent request.
 
 Until identification, all guide content remains readable but checkboxes are disabled and no previous character's marks are shown.
 
