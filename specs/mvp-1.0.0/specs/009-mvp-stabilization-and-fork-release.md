@@ -26,18 +26,7 @@ This stage validates distribution design and produces a local release candidate.
 - No unrelated EE2 feature development, mandatory remote guide content, account service, automatic content updates, or migration of the legacy standalone progress without separate approval.
 - No actual public publication without an explicit release command from the user.
 
-## 3. Technical approach
-
-- Complete content and resolve only approved blocking defects; record unrelated discoveries in `TODO.md`.
-- Audit `main/package.json`, `main/electron-builder.yml`, updater implementation, CI/release documentation, application identity, config paths, and current `origin`/upstream setup. The existing generic GitHub publish configuration is not sufficient evidence of safe fork updates.
-- Choose and document the fork's release repository, version scheme, artifact names, update metadata, signing status, installation/config compatibility, and rollback. Keep the existing EE2 data identity during migration unless a user-approved migration explicitly changes it.
-- Merge/rebase upstream only as an explicitly approved release operation; never perform destructive Git shortcuts. Regression-test guide isolation and shared client-log consumers after synchronization.
-- Run both packages' full checks and packaging. Test the actual artifact from a clean location with disposable configuration, not the user's live installation.
-- Update the fork-local `specs/USER_GUIDE.md` to describe the implemented integrated product and archive the legacy standalone instructions clearly if still needed. Do not move these documents into EE2's existing `docs/`.
-
-Work order: content/freeze audit; distribution identity and updater design; full automated and fixture regression; clean artifact installation/upgrade/rollback checks; real-game user validation; documentation/report and approval; only then separately publish if requested.
-
-## 4. Acceptance and verification
+## 3. Acceptance and verification
 
 - [ ] Every approved integrated specification's applicable acceptance criteria passes or is explicitly reported as unverified.
 - [ ] Guide zone/character/checklist/rules/images and existing XP Tracker pass fixture and packaged-artifact checks.
@@ -48,7 +37,7 @@ Work order: content/freeze audit; distribution identity and updater design; full
 - [ ] Real-game zone changes, prompt character identity, checklist rules, diagrams, XP Tracker, and price-check scenarios are validated by the user or explicitly remain unverified.
 - [ ] Both packages' typecheck, lint, format, tests/builds, and packaging pass. The user approves MVP completion before specification closure.
 
-## 5. Decisions and dependencies
+## 4. Decisions and dependencies
 
 - Depends on completed specifications 005–008 and `SOL-010`.
 - The current fork remote is `CrimsonDead/Exiled-Exchange-2`, while package metadata still references the original project; this mismatch must be deliberately resolved and tested before public updates.

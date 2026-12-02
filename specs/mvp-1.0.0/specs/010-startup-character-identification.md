@@ -19,15 +19,7 @@ Identify the character when EE2 starts after the game has already loaded, instea
 - Once identity is established by any supported evidence, cancel a matching unsent message. Returning to character selection also cancels it and invalidates the outstanding token.
 - No manual identify button, manual character entry, automatic focus stealing, timeout spam, old-log replay, or additional chat messages after identity is known.
 
-## 3. Technical approach
-
-- Extract a small renderer `requestIdentity()` helper in `useClientLog()`, call it during state initialization and from loading-complete, and reuse the existing token until resolution/invalidation.
-- Extend the existing typed user action with token-specific cancellation. Main keeps only the latest pending token text.
-- On game activation, flush the pending message through the existing `typeInChat` path after the normal shortcut focus handling. Clear it before sending to prevent re-entrant duplicates.
-- Keep parser contracts and NDJSON event shapes unchanged.
-- Add renderer tests for startup, coalescing, same-token loading retry, exact response, other-event cancellation, and character-selection invalidation. Verify main focus deferral in the packaged application because main has no approved test runner.
-
-## 4. Acceptance and verification
+## 3. Acceptance and verification
 
 - [ ] Starting EE2 mid-zone produces one automatic request without waiting for a new zone.
 - [ ] Inactive game defers the request; activation sends exactly one pending message, with no duplicates from repeated triggers.
@@ -36,7 +28,7 @@ Identify the character when EE2 starts after the game has already loaded, instea
 - [x] Focused client-log tests, full regression checks, builds, and packaging pass, excluding only the already documented unrelated TODO-006 failure.
 - [ ] User validates active-at-startup, deferred-focus, and real mid-zone identification in the packaged application.
 
-## 5. Decisions and dependencies
+## 4. Decisions and dependencies
 
 - Approved by the user on 2026-11-27: automatic deferred delivery only; explicitly no manual button.
 - Extends specifications 006 and SOL-011 without changing their evidence rules. Specification 007 remains independently in progress.

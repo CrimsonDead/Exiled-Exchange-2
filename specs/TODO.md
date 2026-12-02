@@ -76,3 +76,23 @@ Add entries with sequential IDs and English text. Link the source and any result
 - **Blocking:** none for specification 006
 - **Description:** Investigate `specs/web/client-log.test.ts > Should parse full campaign client log`, whose `expect(Host.sendEvent).toHaveBeenCalled()` assertion fails. The failure was reproduced before the specification 006 changes and is unrelated to its character-identity behavior. The other 536 tests passed and 2 were skipped.
 - **Completion note:** pending
+
+## TODO-007 — Russian zone titles for the initial guide
+
+- **Status:** pending
+- **Added:** 2026-12-02
+- **Source:** specs/mvp-1.0.0/specs/011-single-file-acts-content.md
+- **Specification:** none
+- **Blocking:** none for specification 011
+- **Description:** The initial guide content (acts 1–4, from specs/mvp-1.0.0/content/source/) has English location names only. Add the Russian `ru` title to each zone once the Russian names are known. Until then the widget shows the English title. Do not guess Russian names.
+- **Completion note:** pending
+
+## TODO-008 — Translation of guide text
+
+- **Status:** pending
+- **Added:** 2026-12-02
+- **Source:** specs/mvp-1.0.0/specs/011-single-file-acts-content.md
+- **Specification:** none
+- **Blocking:** none for specification 011
+- **Description:** Guide body text (act titles, visit titles, items, and notes) stays in Russian source text in schema 3. Decide how and when to add translations, and whether the language switch should display them, in a later specification.
+- **Completion note:** pending

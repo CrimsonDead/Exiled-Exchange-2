@@ -21,16 +21,7 @@ Allow integrated guide visits to include ordered local PNG/JPEG/SVG diagrams wit
 
 - No image editor, downloads, remote content, user import, video, PDF, external browser integration, or changes to native overlay behavior.
 
-## 3. Technical approach
-
-- Extend guide JSON and runtime validation with ordered image references, alt text, and localized captions.
-- Use static EE2 renderer asset imports or its existing public asset mechanism and generated indexes; do not add a main file-reading API for renderer-selected paths.
-- Validate a fixed allowlist of bundled references and formats at build/test time. Reject path traversal, absolute paths, remote URLs, unsupported formats, and missing assets with guide/visit context.
-- Reuse EE2 dialog/UI/focus conventions for enlargement. Keep parsing and validation outside Vue and add at least one appropriately licensed local diagram.
-
-Work order: extend schema/validation and asset tests; add presentation/enlargement; package and inspect normal, enlarged, and missing-image states; run full fork regression checks.
-
-## 4. Acceptance and verification
+## 3. Acceptance and verification
 
 - [ ] Ordered local PNG/JPEG/SVG references and localized captions validate and display in the integrated widget.
 - [ ] Enlargement and closing are keyboard/pointer accessible and do not unexpectedly steal or trap game input.
@@ -39,7 +30,7 @@ Work order: extend schema/validation and asset tests; add presentation/enlargeme
 - [ ] Packaged assets work from a clean test location without source paths or a development server.
 - [ ] Full fork checks and packaging pass; the user validates real overlay enlargement, focus, and visual usability.
 
-## 5. Decisions and dependencies
+## 4. Decisions and dependencies
 
 - Depends on specification 005; independent of automatic completion except for shared content versioning.
 - Reuses `SOL-004` and `SOL-010`; no new dependency is expected.

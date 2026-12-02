@@ -32,20 +32,7 @@ The initial bundled rules cover Beira's verified cold-resistance reward and arri
 - No OCR, memory reading, image recognition, generic quest inference, rule editor UI, import/export UI, automatic file watching, or automatic reset.
 - No new log parser events. Additional event types require separate demonstrated evidence and approval.
 
-## 3. Technical approach
-
-- Extend the IPC contracts with a narrow custom-content request/response. Main reads only the fixed override filename under `app.getPath("userData")/apt-data/acts-guide/`; no arbitrary path access is exposed. Renderer fetches and validates the bundled fallback.
-- Extend `renderer/src/web/acts-guide/guide.ts` with schema 2 validation and nonfatal per-item rule diagnostics. Keep structural validation fatal for the selected content source.
-- Add a pure rule evaluator in the guide module. Expose newly parsed events from `useClientLog()` after its existing state updates, then evaluate them in `useActsGuide()` with active character and current guide zone context.
-- Add the two initial rules to bundled Act 1 content. Use exact verified bonus text `+10% to [Resistances|Cold Resistance].` in `g1_2`, and `load-zone` for `g1_6`.
-- Migrate `ActsGuideStore` persistence from schema 1 `completedItemIds` to schema 2 per-item source records. Existing IDs migrate as `manual`, never retroactively automatic. Accept schema 1 and 2, preserve unknown fields' existing tolerance where practical, retain unknown item IDs, and remove the hard-coded bundled item whitelist.
-- Route manual and automatic changes through the existing serialized store operation. Keep request IDs and character/guide switching protections. Return explicit item sources in snapshots.
-- Update the widget to distinguish guidance from checklist items, display source/override warnings, and provide a reload-guide action.
-- Document the override location, schema, stable IDs, supported rules, and fallback behavior in the user guide.
-
-Work order: content IPC and validation; pure evaluator and bundled rules; persistence migration and state/UI; focused tests; full fork checks and packaged verification.
-
-## 4. Acceptance and verification
+## 3. Acceptance and verification
 
 - [ ] Missing, valid, malformed, and unreadable overrides follow the specified bundled/custom behavior; reload picks up an edited replacement without arbitrary file access.
 - [x] Both bundled rules have focused sufficient/insufficient tests. Beira requires exact character, bonus, and zone; arrival matches only The Grim Tangle.
@@ -56,7 +43,7 @@ Work order: content IPC and validation; pure evaluator and bundled rules; persis
 - [ ] Existing client-log consumers and guide tests pass, followed by full fork checks and packaging. Focused checks, builds, lint, and packaging pass; the full renderer run has only the pre-existing TODO-006 failure.
 - [ ] Real-game validation covers Beira, The Grim Tangle arrival, manual override, and a user-edited guide reload.
 
-## 5. Decisions and dependencies
+## 4. Decisions and dependencies
 
 - Approved by the user on 2026-11-27, including checkbox removal from non-automatic items and editable declarative rules.
 - The bundled default includes Beira and The Grim Tangle arrival. Arrival deliberately proves destination, not checkpoint usage.

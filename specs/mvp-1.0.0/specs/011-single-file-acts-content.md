@@ -24,7 +24,8 @@ Non-goals:
 - new parser events, new character detection, or new automatic completion rules;
 - migration of schema 1 or 2 content or of the unreleased `apt-data/acts-guide/act-01.json` override;
 - migration of standalone progress;
-- final production content (the bundled guide remains test content);
+- final production content beyond the initial conversion of the raw act tables in section 2 (the bundled guide remains test content until that conversion is validated);
+- translation of guide text. Only location (zone) titles are localized, as described below;
 - public release or update configuration.
 
 ## 2. Functional behavior
@@ -33,7 +34,12 @@ Non-goals:
 
 - Default location: `<userData>/apt-data/acts-guide/guide.json`. The `actsGuideFilePath` setting may replace it. An empty or `null` value means the default.
 - A missing file is created automatically with the empty template `{ "schemaVersion": 3, "acts": [] }`. The default location's parent directory is created as needed. A custom location whose parent directory does not exist is reported as an error; the application does not create directories elsewhere.
-- Schema 3 contains `schemaVersion` and a non-null `acts` array. Each act has `id`, localized `title`, non-empty `zones` and `visits`, and optional `notes` per visit. Zones have stable `id`, `aliases`, and localized `title`. Visits have `id`, `zoneId`, optional localized `title`, ordered non-empty `items`, and optional `notes`. Items keep the existing `id`, `text`, and optional `autoComplete` rule.
+- Schema 3 contains `schemaVersion` and a non-null `acts` array.
+  - Act: `id`, `title` (single-language display text), non-empty `zones`, non-empty `visits`.
+  - Zone: stable `id`, `aliases`, and `title` as a localized object with `en` required and `ru` optional. When `ru` is absent, the English title is shown.
+  - Visit: `id`, `zoneId`, optional `title` (single-language display text), optional `optional` boolean (default `false`), ordered `items`, optional `notes` (single-language display text).
+  - Item: `id`, `text` (single-language display text; an empty string is allowed), and the optional `autoComplete` rule from the existing item format.
+- Single-language display text is the Russian source text as written. Schema 3 does not carry translations for guide body text, act titles, visit titles, or notes. This is a deliberate change from the localized shape of schema 2.
 - Validation is whole-file. Act IDs are unique. Zone IDs, aliases (case-insensitive), visit IDs, and item IDs are unique across the entire file. Every visit's `zoneId` exists in the same act. Every zone has at least one visit.
 - An empty `acts` array is valid and shows the empty-guide message below.
 - Malformed JSON, unreadable files, unsupported schema, or failed validation reject the entire file. The widget shows the error with item/path context and uses the bundled guide as a fallback. The bundled fallback is `renderer/public/data/acts-guide/guide.json`, a schema 3 file with the current test content.
@@ -53,6 +59,7 @@ When the file contains no acts, the widget shows a localized message: the guide 
 
 - An **entry** is a `load-zone` event whose zone differs from the previous observed zone in the same scope. A repeated event for the same zone does not count. Unmatched zones are tracked as the previous zone but are not stored in counters.
 - The counter for a zone is the number of entries into that zone. The displayed visit is the zone's visit at position `min(counter, visitCount)`, using file order, so a count above the number of visits shows the last visit.
+- Optional visits are sequenced like all other visits. The `optional` flag does not change counting.
 - Scope:
   - **Extended mode disabled** (`actsGuideExtended` is `false`): counters are kept in memory for the session and reset on application restart.
   - **Extended mode enabled and character known:** counters are kept per exact character name and persisted in `apt-data/acts-guide-visits.json`.
@@ -63,7 +70,8 @@ When the file contains no acts, the widget shows a localized message: the guide 
 ### Widget
 
 - The header shows the act title and the zone title, or the unknown or unmatched state.
-- The body shows one visit: its title if present, its items, and notes. In extended mode, automatic and manual checklist behavior from `done-005` remains unchanged.
+- When the displayed visit is optional, the zone title is followed by the label `(опционально)` in parentheses. The label is a UI string from EE2's localization, not part of the zone title, and the stored zone title is unchanged.
+- The body shows one visit: its title if present, its items in order, and notes. In extended mode, automatic and manual checklist behavior from `done-005` remains unchanged.
 - There are no visit buttons, act navigation, reload button, or reset buttons in the widget.
 - Existing states remain: no active character in extended mode, saving, storage error, and content warnings.
 
@@ -80,65 +88,29 @@ When the file contains no acts, the widget shows a localized message: the guide 
 
 Checklist persistence keeps the existing behavior from `done-005`. Visit counter write failures show a visible storage error. In-memory counting continues, and the failure is never reported as saved.
 
-## 3. Technical approach
+### Initial content from raw tables
 
-### Verified entities to reuse or modify
+The first real `guide.json` (acts 1–4) is built from the raw tables in `../content/source/`.
 
-Paths are relative to `../Exiled-Exchange-2`.
+- **Source:** `act_1_raw.md` (25 rows), `act_2_raw.md` (27), `act_3_raw.md` (28), and `act_4_raw.md` (22), 102 rows in total. Each file has one heading (`## Акт N`) and one table with the columns `№`, `Локация`, `Действия`, and `Примечания`. The text is Russian; location names are English. These files are the only input for the initial content.
+- **Output:** one schema 3 file with acts 1–4. Act titles are `Акт N`. `act-01.json` is not converted as is; it serves only as a reference for aliases (see below).
+- **Rows to visits:** each row is one visit. Visit order is row order, which is the order used by the zone-entry counter. Visit IDs are stable and derived from the act number and row number, for example `act-1-r02`.
+- **Location to zone:** the zone is the location name without a trailing parenthetical hint. The hints `(tp out)`, `(tp in)`, `(waypoint tp)`, and `(ship)` describe how the visit is reached and are not part of zone names or aliases. Rows with the same base name in one act share one zone, for example `Clearfell Encampment` rows 2, 6, 9, 18, 22, and 25. Distinct names such as `Clearfell` and `Clearfell Encampment` remain separate zones.
+- **Actions to items:** split the Действия cell on `<br>` and on numbered markers (`1.`, `2.`, …). Each segment is one item, in table order, with its own stable item ID. The `Любой порядок:` (any order) prefix is removed; order-free steps are listed in the order they are mentioned.
+- **Empty action cells:** a row with no actions stays a visit with one item whose text is an empty string. Rows: Act 2 rows 10, 11, 12, and 23; Act 3 row 5; Act 4 rows 4 and 20.
+- **Optional visits:** a row whose steps are all marked `Опционально:` becomes a visit with `optional: true`. The prefix is removed from its step text, and the zone name is unchanged. The preceding row of the same act (its visit) gets the note `Зона <zone> опциональна.` Affected rows:
+  - Act 1 row 23, The Manor Ramparts (note on row 22);
+  - Act 2 row 3, Mawdun Quarry (note on row 2);
+  - Act 2 row 6, Traitor's Passage (note on row 5);
+  - Act 3 row 6, Infested Barrens (note on row 5).
 
-- `renderer/public/data/acts-guide/act-01.json`: replaced by `guide.json` in schema 3 with one act.
-- `renderer/src/web/acts-guide/guide.ts`: validation changes from one guide to `acts`; zone matching and visit lookup operate across acts.
-- `renderer/src/web/acts-guide/rules.ts`: `evaluateAutoComplete` receives the flattened content so rules can resolve zones across acts.
-- `renderer/src/web/acts-guide/state.ts`: manual visit and act selection, `reload`, and the previous `resetCharacter` action are removed. Zone-entry tracking and counters are added.
-- `renderer/src/web/acts-guide/WidgetActsGuide.vue`: navigation and footer removed; header and single visit kept.
-- `renderer/src/web/acts-guide/settings-acts-guide.vue`: path field, open-folder action, and extended-only reset group added.
-- `main/src/host-files/ActsGuideContent.ts`: reads and creates the content file at the validated effective path. It is no longer limited to a fixed filename.
-- `main/src/host-files/ActsGuideStore.ts`: removes the `act-01` whitelist and validates the guide ID shape. Content existence is checked by the renderer, which owns the content.
-- `main/src/AppTray.ts`: existing `shell.openPath` pattern for opening the data folder.
-- `renderer/src/web/Config.ts`: `configVersion` 38 adds `actsGuideFilePath: string | null` with default `null`. Other fields are unchanged.
-- `renderer/src/web/client-log/client-log.ts` and `ipc/types.ts`: existing `load-zone` event and identity state are reused. No parser change is needed.
-- `renderer/public/data/*/app_i18n.json` and the existing localization pipeline: new and removed guide strings.
-- `specs/USER_GUIDE.md`: sections on navigation, customization, and resets are rewritten.
+  Rows that mix required and optional steps are not optional visits. Their optional steps keep the `Опционально:` text.
+- **Notes:** the Примечания cell becomes the visit `notes`. Empty notes are omitted.
+- **Text:** action text is kept in Russian as written. Guide text is not translated.
+- **Zone titles:** English names from the tables. No Russian zone titles are available yet, so `ru` is omitted until they are added (TODO-007).
+- **Aliases:** the tables contain no log names, so aliases must not be guessed from them. `act-01.json` contains log-style aliases for act 1 (`g1_1`, `g1_town`, `g1_2`, and so on) that can be checked and reused. Aliases for acts 2–4 and for ship or travel locations must be verified from real client logs and recorded before the file is validated.
 
-### New entities
-
-- `renderer/src/web/acts-guide/visit-sequence.ts` (name flexible): pure functions for entry detection, counter increments, and visit index selection.
-- `main/src/host-files/ActsGuideVisitStore.ts`: serialized, atomic persistence for `apt-data/acts-guide-visits.json` with schema:
-
-  ```json
-  { "schemaVersion": 1, "characters": { "<exact name>": { "zones": { "<zoneId>": 2 } } } }
-  ```
-
-  Character names follow the existing exact trimmed case-sensitive rule. Only matched zone IDs are stored.
-
-### Narrow IPC additions
-
-All operations are typed and narrow. No generic filesystem access is exposed.
-
-- `CLIENT->MAIN::acts-guide-content-request` gains `path: string | null`. Main validates that the path is absolute and ends in `.json`. `null` resolves to the default path. Main reads or creates that file and returns the content, the effective path, and any message.
-- `CLIENT->MAIN::acts-guide-location-request`: returns the default path and effective path for settings prefill.
-- `CLIENT->MAIN::acts-guide-open-folder` with a `path` payload: main applies the same validation, then opens the containing folder.
-- `CLIENT->MAIN::acts-guide-visit-entry` with `characterName` and `zoneId`: main increments the counter under the store queue, writes atomically, and broadcasts a snapshot for the character.
-- The existing reset operations remain, with `reset-guide` also clearing that character's visit counters.
-
-### Data flow
-
-1. The renderer sends the configured path, or `null`, with each content request.
-2. The renderer validates the response and selects the act and zone from the current zone event.
-3. On a new zone entry, character-scoped counts go through main, while session counts remain in memory.
-4. The widget renders the act, zone, and visit chosen from the counter.
-
-### Ordered work plan
-
-1. Migrate the bundled content and validation to schema 3 with focused tests.
-3. Implement the pure visit sequencing module and tests.
-4. Update renderer state, widget, and removed controls.
-5. Implement main-side content path handling, open folder, and visit store.
-6. Implement settings, config migration, localization, and user guide updates.
-7. Run focused tests, then full renderer and main checks, and build and package the main process.
-8. Exercise targeted UI, persistence, and fixture scenarios. Request real-game user validation.
-
-## 4. Acceptance and verification
+## 3. Acceptance and verification
 
 - [ ] A single `guide.json` at the default location holds all acts; a multi-act fixture validates, and duplicate zone, alias, visit, or item IDs across acts are rejected.
 - [ ] A missing file is created with the empty template at the default location; the widget then shows the empty-guide message with the effective path.
@@ -147,6 +119,7 @@ All operations are typed and narrow. No generic filesystem access is exposed.
 - [ ] Startup shows the first zone and first visit of the first act without counting it.
 - [ ] A new zone entry selects the visit by counter; counts above the visit count show the last visit; a repeated event for the same zone does not count; a change to an unmatched zone counts as a change of zone.
 - [ ] An unmatched zone shows the explicit error and no visit.
+- [ ] An optional visit shows `(опционально)` after its zone title; the stored zone title does not contain the label; the preceding visit carries the note for the optional zone.
 - [ ] With extended mode disabled, counters are session-only and reset on restart.
 - [ ] With extended mode enabled, counters are per exact character, persist in `apt-data/acts-guide-visits.json`, survive restart, and switch with the active character. An unknown character is not persisted.
 - [ ] The widget has no buttons or navigation controls.
@@ -154,12 +127,15 @@ All operations are typed and narrow. No generic filesystem access is exposed.
 - [ ] Reset guide clears checklist progress for all acts and visit counters for the active character, then rereads the file; reset all clears all progress and counters; cancellation changes nothing.
 - [ ] Config migration to version 38 adds `actsGuideFilePath: null` without changing other fields.
 - [ ] Existing `apt-data/acts-guide.json` progress loads with act IDs unchanged.
+- [ ] The initial `guide.json` converts all 102 raw table rows (acts 1–4) in `../content/source/` into visits in row order, following the rules in section 2. Empty-action rows keep one empty item, the four optional rows are flagged with their preceding notes, and the conversion check reports any row that does not map.
 - [ ] Renderer and main typecheck, lint, Prettier check, tests, and builds pass; main packaging succeeds.
 - [ ] Real-game zone sequences and reset scenarios are listed for user validation and remain unverified until performed.
 
-## 5. Decisions and dependencies
+## 4. Decisions and dependencies
 
 - Agreed during planning: single file, act-free navigation, session versus per-character counters, unmatched-zone error, empty template, bundled fallback, current whole-file validation, path setting with default and open folder, reset group in settings, counters in a separate character list file, and no migration of schema 1 or 2.
+- Agreed during content planning: raw tables as the only source for the initial content; empty action rows kept as empty items; `Любой порядок` removed; optional visits flagged with a label on the zone and a note on the preceding visit; guide text kept in Russian with only zone titles localized; English zone titles used until Russian titles are added.
+- Deferred: Russian zone titles (TODO-007) and translation of the remaining guide text (TODO-008).
 - **Assumption to confirm:** the reset group uses the existing `actsGuideExtended` configuration flag as its visibility condition. The word "checkbox" from planning refers to this existing flag, which has no UI control under the MVP specification.
 - **Assumption to confirm:** *Reset guide* also clears the active character's visit counters.
 - Unknown-character counters are not persisted and are not reassigned.
@@ -167,7 +143,7 @@ All operations are typed and narrow. No generic filesystem access is exposed.
 - Zone IDs are unique across the whole file. If a later act reuses a zone, that needs a separate decision.
 - The bundled test guide remains only as the invalid-file fallback until the final content exists.
 - The unreleased `apt-data/acts-guide/act-01.json` override is not supported, and no migration is planned.
-- Open questions: none blocking approval, subject to the two assumptions above.
+- Open questions: the two assumptions above must be confirmed before approval. Aliases for acts 2–4 and ship or travel locations are required before the content is validated.
 
 ## Completion report
 
