@@ -39,11 +39,15 @@ describe("Acts Guide default mode", () => {
     const contentResponse: ActsGuideContentResponse = {
       requestId: (contentRequest!.payload as { requestId: number }).requestId,
       content: null,
+      path: "guide.json",
     };
     handler("MAIN->CLIENT::acts-guide-content-response")(contentResponse);
     await vi.waitFor(() => expect(actsGuide.guide.value).not.toBeNull());
 
-    expect(actsGuide.selectedVisitId.value).toBe("clearfell-initial");
+    expect(actsGuide.current.value).toMatchObject({
+      kind: "visit",
+      visit: { id: "clearfell-initial" },
+    });
     expect(actsGuide.extended.value).toBe(false);
     expect(clientLog.activeCharacter.value).toBeNull();
     actsGuide.setItem("clearfell-beira", true);

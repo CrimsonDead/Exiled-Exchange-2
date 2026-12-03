@@ -18,7 +18,7 @@ Invalid or unavailable bundled content produces a visible error without preventi
 
 ## Customize the guide
 
-To replace the bundled content, create `apt-data/acts-guide/act-01.json` under EE2's application data directory. **Open config folder** opens the parent `apt-data` directory. Copy the bundled `renderer/public/data/acts-guide/act-01.json` as a starting point. The custom file replaces the bundled guide completely; the files are not merged. Use **Reload guide** after editing it. A missing file uses the bundled guide, while malformed or unreadable custom content shows a warning and falls back to it.
+The guide is one file with all acts, `guide.json` (schema 3). By default it is `apt-data/acts-guide/guide.json` under EE2's application data directory and is created as an empty template if missing. To use another file, set its absolute path in the Acts Guide settings (**Content file**); leave it empty for the default. **Open folder** opens the folder of the active file. The file is reread when the path changes. A malformed or invalid file shows a warning and the bundled test guide is used instead. The converted acts 1–4 content is `specs/mvp-1.0.0/content/guide.json`; copy it to the content location to use it.
 
 Keep an item's `id` unchanged when editing its text to preserve progress. New items need unique IDs. Unknown saved IDs are retained if an item is temporarily removed. Guide schema version 2 supports an optional `autoComplete` object; items without it have no checkbox. These rules and their checkboxes are active only in extended mode. Only these declarative rules are supported:
 

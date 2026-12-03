@@ -1,0 +1,2249 @@
+{
+  "schemaVersion": 3,
+  "acts": [
+    {
+      "id": "act-01",
+      "title": "Акт 1",
+      "zones": [
+        {
+          "id": "the-riverbank",
+          "aliases": [
+            "The Riverbank",
+            "g1_1"
+          ],
+          "title": {
+            "en": "The Riverbank"
+          }
+        },
+        {
+          "id": "clearfell-encampment",
+          "aliases": [
+            "Clearfell Encampment",
+            "g1_town"
+          ],
+          "title": {
+            "en": "Clearfell Encampment"
+          }
+        },
+        {
+          "id": "clearfell",
+          "aliases": [
+            "Clearfell",
+            "g1_2"
+          ],
+          "title": {
+            "en": "Clearfell"
+          }
+        },
+        {
+          "id": "the-grelwood",
+          "aliases": [
+            "The Grelwood",
+            "g1_4"
+          ],
+          "title": {
+            "en": "The Grelwood"
+          }
+        },
+        {
+          "id": "the-red-vale",
+          "aliases": [
+            "The Red Vale",
+            "g1_5"
+          ],
+          "title": {
+            "en": "The Red Vale"
+          }
+        },
+        {
+          "id": "the-grim-tangle",
+          "aliases": [
+            "The Grim Tangle",
+            "g1_6"
+          ],
+          "title": {
+            "en": "The Grim Tangle"
+          }
+        },
+        {
+          "id": "cemetery-of-the-eternals",
+          "aliases": [
+            "Cemetery of the Eternals",
+            "g1_7"
+          ],
+          "title": {
+            "en": "Cemetery of the Eternals"
+          }
+        },
+        {
+          "id": "tomb-of-the-consort",
+          "aliases": [
+            "Tomb of the Consort",
+            "g1_9"
+          ],
+          "title": {
+            "en": "Tomb of the Consort"
+          }
+        },
+        {
+          "id": "mausoleum-of-the-praetor",
+          "aliases": [
+            "Mausoleum of the Praetor",
+            "g1_8"
+          ],
+          "title": {
+            "en": "Mausoleum of the Praetor"
+          }
+        },
+        {
+          "id": "hunting-grounds",
+          "aliases": [
+            "Hunting Grounds",
+            "g1_11"
+          ],
+          "title": {
+            "en": "Hunting Grounds"
+          }
+        },
+        {
+          "id": "freythorn",
+          "aliases": [
+            "Freythorn",
+            "g1_13_1"
+          ],
+          "title": {
+            "en": "Freythorn"
+          }
+        },
+        {
+          "id": "ogham-farmlands",
+          "aliases": [
+            "Ogham Farmlands",
+            "g1_12"
+          ],
+          "title": {
+            "en": "Ogham Farmlands"
+          }
+        },
+        {
+          "id": "ogham-village",
+          "aliases": [
+            "Ogham Village",
+            "g1_13_2"
+          ],
+          "title": {
+            "en": "Ogham Village"
+          }
+        },
+        {
+          "id": "the-manor-ramparts",
+          "aliases": [
+            "The Manor Ramparts",
+            "g1_14"
+          ],
+          "title": {
+            "en": "The Manor Ramparts"
+          }
+        },
+        {
+          "id": "ogham-manor",
+          "aliases": [
+            "Ogham Manor",
+            "g1_15"
+          ],
+          "title": {
+            "en": "Ogham Manor"
+          }
+        }
+      ],
+      "visits": [
+        {
+          "id": "act-1-r01",
+          "zoneId": "the-riverbank",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r01-i01",
+              "text": "Забираем оружие и гем, убиваем Миллера"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r02",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r02-i01",
+              "text": "Берём скилл-гем у Renly. Продаём ему весь ненужный лут с Миллера. Если хватает голды, покупаем Талисман во второй Weapon Set. \"Перекатываться\" в форме волка быстрее, чем спринтить, и нет риска упасть от тычки"
+            }
+          ],
+          "notes": "Чекайте вендора по Regex: https://poe2.re/vendor. К билд-гайдам обычно прикладывается regex на левелинг"
+        },
+        {
+          "id": "act-1-r03",
+          "zoneId": "clearfell",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r03-i01",
+              "text": "Лагерь с Abandoned Stash: лутаем скилл-гем"
+            },
+            {
+              "id": "act-1-r03-i02",
+              "text": "Босс Beira: убиваем, прожимаем квестовый предмет с неё на 10% колд реза"
+            }
+          ],
+          "notes": "Mud Borrow: скип"
+        },
+        {
+          "id": "act-1-r04",
+          "zoneId": "the-grelwood",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r04-i01",
+              "text": "Находим Areagne's Hut, лутаем две фляки с Cauldron, убиваем Areagne, получаем саппорт-гем"
+            },
+            {
+              "id": "act-1-r04-i02",
+              "text": "Активируем Waypoint"
+            },
+            {
+              "id": "act-1-r04-i03",
+              "text": "Активируем Чекпоинт рядом со входом в The Grim Tangle"
+            }
+          ],
+          "notes": "Светящиеся Корни: Вейпоинт. Грибы: The Grim Tangle. Вверх по реке: The Red Vale"
+        },
+        {
+          "id": "act-1-r05",
+          "zoneId": "the-red-vale",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r05-i01",
+              "text": "Проходим 3 Obelisk Of Rust, собираем с них квест-айтемы. ТП в город"
+            }
+          ],
+          "notes": "Refined Arms дропают пушки на атакеров"
+        },
+        {
+          "id": "act-1-r06",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r06-i01",
+              "text": "Говорим с Renly, забираем квест-предмет, чекаем предметы у него (под свой билд)"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r07",
+          "zoneId": "the-grelwood",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r07-i01",
+              "text": "Нажимаем 3 Runic Seal рядом с вейпоинтом"
+            },
+            {
+              "id": "act-1-r07-i02",
+              "text": "По чекпоинту тпаемся к The Grim Tangle"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r08",
+          "zoneId": "the-grim-tangle",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r08-i01",
+              "text": "Сразу ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r09",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r09-i01",
+              "text": "Говорим с Una, возвращаемся в портал"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r10",
+          "zoneId": "the-grim-tangle",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r10-i01",
+              "text": "Summon Una, говорим с ней, отходим к чекпоинту и сразу бежим дальше (так не придётся ждать, пока она споет)"
+            },
+            {
+              "id": "act-1-r10-i02",
+              "text": "Опционально (если нашли быстрее, чем проход в некст локу, или очень нужен саппорт-гем): Den of the Druid, убиваем босса, лутаем саппорт-гем"
+            }
+          ],
+          "notes": "Легко нафидить, спокойно можно скипать большинство мобов"
+        },
+        {
+          "id": "act-1-r11",
+          "zoneId": "cemetery-of-the-eternals",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r11-i01",
+              "text": "Активируем чекпоинт рядом с вейпоинтом"
+            },
+            {
+              "id": "act-1-r11-i02",
+              "text": "Опционально: находим Ancient Ruin, нажимаем на Sarcophagus, получаем гарантированно Lazuli/Iron кольцо"
+            },
+            {
+              "id": "act-1-r11-i03",
+              "text": "Ставим чекпоинт у Tomb of the Consort"
+            },
+            {
+              "id": "act-1-r11-i04",
+              "text": "Ставим чекпоинт у Mausoleum of the Praetor"
+            }
+          ],
+          "notes": "Мобы дают мало опыта, лучше побить мобов в следующей локации"
+        },
+        {
+          "id": "act-1-r12",
+          "zoneId": "tomb-of-the-consort",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r12-i01",
+              "text": "Ищем Haunted Treasure, кликаем Chest, убиваем появившегося рарного моба, забираем саппорт-гем"
+            },
+            {
+              "id": "act-1-r12-i02",
+              "text": "Босс Asinia: убиваем, лутаем квест-айтем, выходим в появившийся зелёный портал Cemetery of the Eternals"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r13",
+          "zoneId": "cemetery-of-the-eternals",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r13-i01",
+              "text": "ТП по чекпоинту к Mausoleum of the Praetor"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r14",
+          "zoneId": "mausoleum-of-the-praetor",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r14-i01",
+              "text": "Босс Draven: убиваем, лутаем квест-айтем, выходим в появившийся зелёный портал Cemetery of the Eternals"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r15",
+          "zoneId": "cemetery-of-the-eternals",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r15-i01",
+              "text": "ТП по чекпоинту к вейпоинту"
+            },
+            {
+              "id": "act-1-r15-i02",
+              "text": "Нажимаем на Memorial Gate, сразу в эскейпе Respawn At Checkpoint (чтобы пропустить диалог босса)"
+            },
+            {
+              "id": "act-1-r15-i03",
+              "text": "Босс Lachlann: убиваем, квест-айтем можно не подбирать"
+            }
+          ],
+          "notes": "Если взять: в городе придётся смотреть небольшую анимацию, но появится возможность респека в 1 акте. Если не нужно, не подбирайте. Начиная со второго акта возможность респека появится в любом случае"
+        },
+        {
+          "id": "act-1-r16",
+          "zoneId": "hunting-grounds",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r16-i01",
+              "text": "Опционально: Dryadic Ritual, убиваем рарного моба, лутаем саппорт-гем"
+            },
+            {
+              "id": "act-1-r16-i02",
+              "text": "Ставим чекпоинт у прохода во Freythorn"
+            },
+            {
+              "id": "act-1-r16-i03",
+              "text": "Ставим чекпоинт у прохода в Ogham Farmlands"
+            },
+            {
+              "id": "act-1-r16-i04",
+              "text": "Босс The Crowbell: убиваем, прожимаем книжку"
+            }
+          ],
+          "notes": "Проще найти все точки интереса, передвигаясь по периметру локации"
+        },
+        {
+          "id": "act-1-r17",
+          "zoneId": "freythorn",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r17-i01",
+              "text": "Проходим 3 обычных ритуала"
+            },
+            {
+              "id": "act-1-r17-i02",
+              "text": "Проходим 1 большой ритуал с боссом: прожимаем квест-айтем (получаем спирит)"
+            }
+          ],
+          "notes": "Пройденный ритуал указывает на остальные"
+        },
+        {
+          "id": "act-1-r18",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r18-i01",
+              "text": "Забираем чарм у Finn"
+            },
+            {
+              "id": "act-1-r18-i02",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r19",
+          "zoneId": "hunting-grounds",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r19-i01",
+              "text": "ТП по чекпоинту к Ogham Farmlands"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r20",
+          "zoneId": "ogham-farmlands",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r20-i01",
+              "text": "Una's Lute Box: поднимаем лютню"
+            },
+            {
+              "id": "act-1-r20-i02",
+              "text": "Опционально: Crop Circle, убиваем ржавку, лутаем скилл-гем лвл 4"
+            }
+          ],
+          "notes": "Недалеко от входа, если бежать по дороге, будет преграда из телег. Её можно перепрыгнуть паунсом, как на гифке. За ней почти всегда (иногда до преграды) будет домик с Una's Lute Box"
+        },
+        {
+          "id": "act-1-r21",
+          "zoneId": "ogham-village",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r21-i01",
+              "text": "Находим Smithing Tools"
+            },
+            {
+              "id": "act-1-r21-i02",
+              "text": "Босс The Executioner: убиваем"
+            },
+            {
+              "id": "act-1-r21-i03",
+              "text": "Нажимаем Lever, говорим с Leitis, ТП в город"
+            }
+          ],
+          "notes": "Если бежать по дороге, всегда придёте к Smithing Tools"
+        },
+        {
+          "id": "act-1-r22",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r22-i01",
+              "text": "Говорим с Una, прожимаем книжку"
+            },
+            {
+              "id": "act-1-r22-i02",
+              "text": "Говорим с Renly, получаем доступ к Salvage Bench, забираем руну"
+            },
+            {
+              "id": "act-1-r22-i03",
+              "text": "Говорим с Leitis, забираем скилл-гем лвл 5"
+            },
+            {
+              "id": "act-1-r22-i04",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ],
+          "notes": "Не забывайте пользоваться Salvage Bench, если вы атакер: разбивать любое оружие с качеством, получать блексмитки, кидать в свое оружие Зона The Manor Ramparts опциональна."
+        },
+        {
+          "id": "act-1-r23",
+          "zoneId": "the-manor-ramparts",
+          "optional": true,
+          "items": [
+            {
+              "id": "act-1-r23-i01",
+              "text": "нажимаем The Gallows (Rope), получаем саппорт-гем"
+            }
+          ]
+        },
+        {
+          "id": "act-1-r24",
+          "zoneId": "ogham-manor",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r24-i01",
+              "text": "Находим The Fallen Altar: кликаем дважды на Psalm of Madness, убиваем босса Candlemass, прожимаем квест-айтем"
+            },
+            {
+              "id": "act-1-r24-i02",
+              "text": "Босс Geonor: убиваем, лут можно не ждать, ТП в город"
+            }
+          ],
+          "notes": "Если есть проблемы с убийством Джеонора: во второй фазе много его атак прерываются парированием или блоком, возьмите щит. Во второй фазе можно не допустить фазу Джеонора с исчезновением: для этого нужно держать его в центре арены. Заходить во второй акт с 13–14 лвлом"
+        },
+        {
+          "id": "act-1-r25",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-1-r25-i01",
+              "text": "Говорим с The Hooded One, у него нажимаем Follow the Beast's trail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-02",
+      "title": "Акт 2",
+      "zones": [
+        {
+          "id": "vastiri-outskirts",
+          "aliases": [
+            "Vastiri Outskirts",
+            "g2_1"
+          ],
+          "title": {
+            "en": "Vastiri Outskirts"
+          }
+        },
+        {
+          "id": "the-ardura-caravan",
+          "aliases": [
+            "The Ardura Caravan",
+            "g2_town"
+          ],
+          "title": {
+            "en": "The Ardura Caravan"
+          }
+        },
+        {
+          "id": "mawdun-quarry",
+          "aliases": [
+            "Mawdun Quarry",
+            "g2_10_1"
+          ],
+          "title": {
+            "en": "Mawdun Quarry"
+          }
+        },
+        {
+          "id": "mawdun-mine",
+          "aliases": [
+            "Mawdun Mine",
+            "g2_10_2"
+          ],
+          "title": {
+            "en": "Mawdun Mine"
+          }
+        },
+        {
+          "id": "traitors-passage",
+          "aliases": [
+            "Traitor's Passage",
+            "g2_2"
+          ],
+          "title": {
+            "en": "Traitor's Passage"
+          }
+        },
+        {
+          "id": "the-halani-gates",
+          "aliases": [
+            "The Halani Gates",
+            "g2_3",
+            "g2_3a"
+          ],
+          "title": {
+            "en": "The Halani Gates"
+          }
+        },
+        {
+          "id": "mastodon-badlands",
+          "aliases": [
+            "Mastodon Badlands",
+            "g2_13",
+            "g2_5_1"
+          ],
+          "title": {
+            "en": "Mastodon Badlands"
+          }
+        },
+        {
+          "id": "lightless-passage",
+          "aliases": [
+            "Lightless Passage",
+            "abyss_intro"
+          ],
+          "title": {
+            "en": "Lightless Passage"
+          }
+        },
+        {
+          "id": "the-well-of-souls",
+          "aliases": [
+            "The Well of Souls",
+            "abyss_hub"
+          ],
+          "title": {
+            "en": "The Well of Souls"
+          }
+        },
+        {
+          "id": "the-bone-pits",
+          "aliases": [
+            "The Bone Pits",
+            "g2_5_2"
+          ],
+          "title": {
+            "en": "The Bone Pits"
+          }
+        },
+        {
+          "id": "keth",
+          "aliases": [
+            "Keth",
+            "g2_4_1"
+          ],
+          "title": {
+            "en": "Keth"
+          }
+        },
+        {
+          "id": "the-lost-city",
+          "aliases": [
+            "The Lost City",
+            "g2_4_2"
+          ],
+          "title": {
+            "en": "The Lost City"
+          }
+        },
+        {
+          "id": "buried-shrines",
+          "aliases": [
+            "Buried Shrines",
+            "g2_4_3"
+          ],
+          "title": {
+            "en": "Buried Shrines"
+          }
+        },
+        {
+          "id": "valley-of-the-titans",
+          "aliases": [
+            "Valley of the Titans",
+            "g2_6"
+          ],
+          "title": {
+            "en": "Valley of the Titans"
+          }
+        },
+        {
+          "id": "the-titan-grotto",
+          "aliases": [
+            "The Titan Grotto",
+            "g2_7"
+          ],
+          "title": {
+            "en": "The Titan Grotto"
+          }
+        },
+        {
+          "id": "deshar",
+          "aliases": [
+            "Deshar",
+            "g2_8"
+          ],
+          "title": {
+            "en": "Deshar"
+          }
+        },
+        {
+          "id": "path-of-mourning",
+          "aliases": [
+            "Path of Mourning",
+            "g2_9_1"
+          ],
+          "title": {
+            "en": "Path of Mourning"
+          }
+        },
+        {
+          "id": "the-spires-of-deshar",
+          "aliases": [
+            "The Spires of Deshar",
+            "g2_9_2"
+          ],
+          "title": {
+            "en": "The Spires of Deshar"
+          }
+        },
+        {
+          "id": "dreadnought",
+          "aliases": [
+            "Dreadnought",
+            "g2_12"
+          ],
+          "title": {
+            "en": "Dreadnought"
+          }
+        }
+      ],
+      "visits": [
+        {
+          "id": "act-2-r01",
+          "zoneId": "vastiri-outskirts",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r01-i01",
+              "text": "Находим Raided Camp: нажимаем Chest, лутаем саппорт-гем лвл 2"
+            },
+            {
+              "id": "act-2-r01-i02",
+              "text": "Босс Rathbreaker: убиваем, выходим в портал"
+            },
+            {
+              "id": "act-2-r01-i03",
+              "text": "Говорим с Zarka, берём гем"
+            }
+          ],
+          "notes": "Если драться с боссом на «острие» арены, он не будет убегать"
+        },
+        {
+          "id": "act-2-r02",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r02-i01",
+              "text": "Говорим с Sekhema Asala дважды"
+            },
+            {
+              "id": "act-2-r02-i02",
+              "text": "Desert Map, отправляемся в Mawdun Quarry"
+            },
+            {
+              "id": "act-2-r02-i03",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ],
+          "notes": "Появляется возможность респекаться у The Hooded One Зона Mawdun Quarry опциональна."
+        },
+        {
+          "id": "act-2-r03",
+          "zoneId": "mawdun-quarry",
+          "optional": true,
+          "items": [
+            {
+              "id": "act-2-r03-i01",
+              "text": "Faridun War Cache, лутаем Artificer's Orb"
+            }
+          ],
+          "notes": "Тут можно хорошо набрать лвл"
+        },
+        {
+          "id": "act-2-r04",
+          "zoneId": "mawdun-mine",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r04-i01",
+              "text": "Босс Rudja: убиваем, открываем клетку, говорим с Risu, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r05",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r05-i01",
+              "text": "Говорим с Risu"
+            },
+            {
+              "id": "act-2-r05-i02",
+              "text": "Desert Map, отправляемся в Traitor's Passage"
+            },
+            {
+              "id": "act-2-r05-i03",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ],
+          "notes": "Зона Traitor's Passage опциональна."
+        },
+        {
+          "id": "act-2-r06",
+          "zoneId": "traitors-passage",
+          "optional": true,
+          "items": [
+            {
+              "id": "act-2-r06-i01",
+              "text": "если собираетесь проходить первую лабу, босс Balbala: поднимаете Balbala's Barya"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r07",
+          "zoneId": "the-halani-gates",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r07-i01",
+              "text": "Summon Asala"
+            },
+            {
+              "id": "act-2-r07-i02",
+              "text": "Босс Jamanra: спускаемся, бежим к песчаной буре, ТП в город"
+            }
+          ],
+          "notes": "Если есть Паунс, когда призываете Асалу, можно не ждать, пока она закончит свои дела, а перепрыгнуть через дверь (в углу). Это делается не на всех лейаутах, поэтому может не получиться. На втором мосту тоже можно сделать, но если не получается, всегда можно призвать Асалу к себе, respawn на чекпоинте (который рядом со вторым мостом)"
+        },
+        {
+          "id": "act-2-r08",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r08-i01",
+              "text": "Говорим с Zarka, забираем гем"
+            },
+            {
+              "id": "act-2-r08-i02",
+              "text": "Опционально: (если хотите делать первую лабу) Desert Map → Trial of the Sekhemas, проходите лабу"
+            },
+            {
+              "id": "act-2-r08-i03",
+              "text": "Desert Map → Mastodon Badlands"
+            },
+            {
+              "id": "act-2-r08-i04",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ],
+          "notes": "Если делаете первую лабу, после её завершения продолжайте отсюда с пункта 3"
+        },
+        {
+          "id": "act-2-r09",
+          "zoneId": "mastodon-badlands",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r09-i01",
+              "text": "Активируем вейпоинт"
+            },
+            {
+              "id": "act-2-r09-i02",
+              "text": "Опционально: Fossilised Memorial, кликаем Effigy, лутаем саппорт-гем лвл 2"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r10",
+          "zoneId": "lightless-passage",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r10-i01",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "act-2-r11",
+          "zoneId": "the-well-of-souls",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r11-i01",
+              "text": ""
+            }
+          ],
+          "notes": "Открываем на будущее"
+        },
+        {
+          "id": "act-2-r12",
+          "zoneId": "mastodon-badlands",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r12-i01",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "act-2-r13",
+          "zoneId": "the-bone-pits",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r13-i01",
+              "text": "С гиен выбиваем Sun Clan Relic"
+            },
+            {
+              "id": "act-2-r13-i02",
+              "text": "Босс Ekbab, Iktab: лутаем квест-айтем, ТП в город"
+            }
+          ],
+          "notes": "Если гиены кончились, а релик не выпал: Respawn at Checkpoint"
+        },
+        {
+          "id": "act-2-r14",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r14-i01",
+              "text": "Говорим с Zarka, забираем гем"
+            },
+            {
+              "id": "act-2-r14-i02",
+              "text": "Desert Map → Keth"
+            },
+            {
+              "id": "act-2-r14-i03",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r15",
+          "zoneId": "keth",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r15-i01",
+              "text": "С наг выбиваем Kabala Clan Relic"
+            },
+            {
+              "id": "act-2-r15-i02",
+              "text": "Босс Kabala: прожимаем книжку"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r16",
+          "zoneId": "the-lost-city",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r16-i01",
+              "text": "Если в предыдущей локации не выпал Kabala Clan Relic, можно выбить с наг здесь"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r17",
+          "zoneId": "buried-shrines",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r17-i01",
+              "text": "Опционально: Elemental Offering, 1 кольцо на выбор"
+            },
+            {
+              "id": "act-2-r17-i02",
+              "text": "Опционально: Sarcophagus, саппорт-гем лвл 2"
+            },
+            {
+              "id": "act-2-r17-i03",
+              "text": "Босс Azarian: говорим с The Water Goddess, Everburning Cinders, Ignite the Goddess, поднимаем квест-айтем, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r18",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r18-i01",
+              "text": "Говорим с Zarka, забираем гем"
+            },
+            {
+              "id": "act-2-r18-i02",
+              "text": "Desert Map → Valley of the Titans"
+            },
+            {
+              "id": "act-2-r18-i03",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r19",
+          "zoneId": "valley-of-the-titans",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r19-i01",
+              "text": "Активируем 3 Ancient Seal (после каждой активации открывается портал в центр)"
+            },
+            {
+              "id": "act-2-r19-i02",
+              "text": "Рядом с одним Ancient Seal будет Medallion, вставляем в него два релика (Sun Clan Relic, Kabala Clan Relic), выбираем один из двух баффов"
+            },
+            {
+              "id": "act-2-r19-i03",
+              "text": "Возвращаемся в центр, подходим к руке, когда она обвалится, заходим в The Titan Grotto"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r20",
+          "zoneId": "the-titan-grotto",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r20-i01",
+              "text": "Босс Zalmarath: убиваем, лутаем квест-айтем, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r21",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r21-i01",
+              "text": "Говорим с Zarka, забираем гем и рог"
+            },
+            {
+              "id": "act-2-r21-i02",
+              "text": "Desert Map → Traitor's Passage"
+            },
+            {
+              "id": "act-2-r21-i03",
+              "text": "Sound The Horn (нос каравана)"
+            },
+            {
+              "id": "act-2-r21-i04",
+              "text": "Говорим с Sekhema Asala"
+            },
+            {
+              "id": "act-2-r21-i05",
+              "text": "Desert Map → Deshar"
+            },
+            {
+              "id": "act-2-r21-i06",
+              "text": "Возьмите квест у Shambrin, так проще будет отдать письмо"
+            },
+            {
+              "id": "act-2-r21-i07",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r22",
+          "zoneId": "deshar",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r22-i01",
+              "text": "Опционально: The Forgotten Hollow (тело), лутаем гарант Artificer's Orb"
+            },
+            {
+              "id": "act-2-r22-i02",
+              "text": "Опционально: Forgotten Corpses, падает проходка на лабу (Barya), можно получить её здесь вместо Балбалы, чтобы пройти первую лабу"
+            },
+            {
+              "id": "act-2-r22-i03",
+              "text": "Fallen Dekhara (тело), лутаем Final Letter"
+            }
+          ],
+          "notes": "Проход в некст локацию подсвечивается оранжевыми фонарями"
+        },
+        {
+          "id": "act-2-r23",
+          "zoneId": "path-of-mourning",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r23-i01",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "act-2-r24",
+          "zoneId": "the-spires-of-deshar",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r24-i01",
+              "text": "Sisters of Garukhan: прожать, получить 10 лайтреза"
+            },
+            {
+              "id": "act-2-r24-i02",
+              "text": "Босс Tor Gul: убиваем, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r25",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r25-i01",
+              "text": "Desert Map → Dreadnought"
+            },
+            {
+              "id": "act-2-r25-i02",
+              "text": "Поговорите с Shambrin, прожмите книжку"
+            }
+          ]
+        },
+        {
+          "id": "act-2-r26",
+          "zoneId": "dreadnought",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r26-i01",
+              "text": "Босс Jamanra: убиваем, лутаем, ТП в город"
+            }
+          ],
+          "notes": "Заходить в третий акт минимум с 28 лвлом"
+        },
+        {
+          "id": "act-2-r27",
+          "zoneId": "the-ardura-caravan",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-2-r27-i01",
+              "text": "Бежим вбок к The Hooded One, говорим с ним несколько раз"
+            },
+            {
+              "id": "act-2-r27-i02",
+              "text": "Говорим с Sekhema Asala, через нее отправляемся в Sandswept Marsh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-03",
+      "title": "Акт 3",
+      "zones": [
+        {
+          "id": "sandswept-marsh",
+          "aliases": [
+            "Sandswept Marsh",
+            "g3_1"
+          ],
+          "title": {
+            "en": "Sandswept Marsh"
+          }
+        },
+        {
+          "id": "ziggurat-encampment",
+          "aliases": [
+            "Ziggurat Encampment",
+            "g3_town"
+          ],
+          "title": {
+            "en": "Ziggurat Encampment"
+          }
+        },
+        {
+          "id": "jungle-ruins",
+          "aliases": [
+            "Jungle Ruins",
+            "g3_3"
+          ],
+          "title": {
+            "en": "Jungle Ruins"
+          }
+        },
+        {
+          "id": "the-venom-crypts",
+          "aliases": [
+            "The Venom Crypts",
+            "g3_4"
+          ],
+          "title": {
+            "en": "The Venom Crypts"
+          }
+        },
+        {
+          "id": "infested-barrens",
+          "aliases": [
+            "Infested Barrens",
+            "g3_2_1"
+          ],
+          "title": {
+            "en": "Infested Barrens"
+          }
+        },
+        {
+          "id": "chimeral-wetlands",
+          "aliases": [
+            "Chimeral Wetlands",
+            "g3_5"
+          ],
+          "title": {
+            "en": "Chimeral Wetlands"
+          }
+        },
+        {
+          "id": "jiquanis-machinarium",
+          "aliases": [
+            "Jiquani's Machinarium",
+            "g3_6_1"
+          ],
+          "title": {
+            "en": "Jiquani's Machinarium"
+          }
+        },
+        {
+          "id": "jiquanis-sanctum",
+          "aliases": [
+            "Jiquani's Sanctum",
+            "g3_6_2"
+          ],
+          "title": {
+            "en": "Jiquani's Sanctum"
+          }
+        },
+        {
+          "id": "the-matlan-waterways",
+          "aliases": [
+            "The Matlan Waterways",
+            "g3_2_2"
+          ],
+          "title": {
+            "en": "The Matlan Waterways"
+          }
+        },
+        {
+          "id": "the-azak-bog",
+          "aliases": [
+            "The Azak Bog",
+            "g3_7"
+          ],
+          "title": {
+            "en": "The Azak Bog"
+          }
+        },
+        {
+          "id": "the-drowned-city",
+          "aliases": [
+            "The Drowned City",
+            "g3_8"
+          ],
+          "title": {
+            "en": "The Drowned City"
+          }
+        },
+        {
+          "id": "the-molten-vault",
+          "aliases": [
+            "The Molten Vault",
+            "g3_9"
+          ],
+          "title": {
+            "en": "The Molten Vault"
+          }
+        },
+        {
+          "id": "apex-of-filth",
+          "aliases": [
+            "Apex of Filth",
+            "g3_11"
+          ],
+          "title": {
+            "en": "Apex of Filth"
+          }
+        },
+        {
+          "id": "temple-of-kopec",
+          "aliases": [
+            "Temple of Kopec",
+            "g3_12"
+          ],
+          "title": {
+            "en": "Temple of Kopec"
+          }
+        },
+        {
+          "id": "utzaal",
+          "aliases": [
+            "Utzaal",
+            "g3_14"
+          ],
+          "title": {
+            "en": "Utzaal"
+          }
+        },
+        {
+          "id": "aggorat",
+          "aliases": [
+            "Aggorat",
+            "g3_16"
+          ],
+          "title": {
+            "en": "Aggorat"
+          }
+        },
+        {
+          "id": "the-black-chambers",
+          "aliases": [
+            "The Black Chambers",
+            "g3_17"
+          ],
+          "title": {
+            "en": "The Black Chambers"
+          }
+        }
+      ],
+      "visits": [
+        {
+          "id": "act-3-r01",
+          "zoneId": "sandswept-marsh",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r01-i01",
+              "text": "Босс Rootdredge: убиваем, лутаем скилл-гем лвл 9"
+            },
+            {
+              "id": "act-3-r01-i02",
+              "text": "Azak Campfire: с Basket падает гарант Lesser Jeweller's Orb"
+            }
+          ],
+          "notes": "Можно найти дерево, которое дропает мэджик ринг, но обычно это юзлес"
+        },
+        {
+          "id": "act-3-r02",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r02-i01",
+              "text": "Говорим с Oswald, пока он идёт, чекаем шмотки у Servi"
+            },
+            {
+              "id": "act-3-r02-i02",
+              "text": "Чекаем шмотки у Oswald"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r03",
+          "zoneId": "jungle-ruins",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r03-i01",
+              "text": "Активируем вейпоинт"
+            },
+            {
+              "id": "act-3-r03-i02",
+              "text": "Активируем чекпоинт у The Venom Crypts"
+            },
+            {
+              "id": "act-3-r03-i03",
+              "text": "Босс Mighty Silverfist: убиваем, прожимаем книжку"
+            },
+            {
+              "id": "act-3-r03-i04",
+              "text": "Опционально: Troubled Camp, гарант рарные перчатки с Chest"
+            }
+          ],
+          "notes": "Змейки ползут в сторону The Venom Crypts"
+        },
+        {
+          "id": "act-3-r04",
+          "zoneId": "the-venom-crypts",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r04-i01",
+              "text": "Опционально: Priesthood Crypt (Sarcophagus), гарант саппорт-гем лвл 3"
+            },
+            {
+              "id": "act-3-r04-i02",
+              "text": "Den of the Serpent Priestess (тело): забираем квест-айтем"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r05",
+          "zoneId": "jungle-ruins",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r05-i01",
+              "text": ""
+            }
+          ],
+          "notes": "Зона Infested Barrens опциональна."
+        },
+        {
+          "id": "act-3-r06",
+          "zoneId": "infested-barrens",
+          "optional": true,
+          "items": [
+            {
+              "id": "act-3-r06-i01",
+              "text": "Troubled Camp, гарант рарные ботинки с Chest"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r07",
+          "zoneId": "chimeral-wetlands",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r07-i01",
+              "text": "Опционально: Ravaged Camp, гарант рарный шлем с Chest"
+            },
+            {
+              "id": "act-3-r07-i02",
+              "text": "Босс Xyclucian: убиваем (выпадает проходка на вторую лабу, не рекомендуется её делать, можно не поднимать), пойти в The Temple of Chaos"
+            }
+          ],
+          "notes": "Делать вторую лабу меньше всего смысла. Ведь за третью получаешь поинты и за вторую, и за третью"
+        },
+        {
+          "id": "act-3-r08",
+          "zoneId": "jiquanis-machinarium",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r08-i01",
+              "text": "Нужно собрать три Small Soul Core (1 - в самом начале, 2 - для босса, 3 - для прохода дальше)"
+            },
+            {
+              "id": "act-3-r08-i02",
+              "text": "Босс Blackjaw: убиваем, прожимаем квест-айтем"
+            }
+          ],
+          "notes": "Соул коры слышно фильтром"
+        },
+        {
+          "id": "act-3-r09",
+          "zoneId": "jiquanis-sanctum",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r09-i01",
+              "text": "Нужно собрать 2 Medium Soul Core, активировать ими два Generator"
+            },
+            {
+              "id": "act-3-r09-i02",
+              "text": "Вернуться в начало локации к Grand Soul Core Nexus, активировать Large Soul Core"
+            },
+            {
+              "id": "act-3-r09-i03",
+              "text": "Босс Zicoatl: убиваем, лутаем квест-айтем"
+            }
+          ],
+          "notes": "После активации второго генератора можно респнуться на чекпоинте и тпнуться в начало, тогда не придётся ждать, пока красные линии доедут до Large Soul Core"
+        },
+        {
+          "id": "act-3-r10",
+          "zoneId": "jungle-ruins",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r10-i01",
+              "text": "Нажимаем по Stone Altar"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r11",
+          "zoneId": "the-matlan-waterways",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r11-i01",
+              "text": "Активируем вейпоинт"
+            },
+            {
+              "id": "act-3-r11-i02",
+              "text": "Summon Servi: говорим с ним, забираем рарный пояс"
+            }
+          ],
+          "notes": "В некоторых местах можно срезать, спрыгивая с моста (в игре)"
+        },
+        {
+          "id": "act-3-r12",
+          "zoneId": "the-azak-bog",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r12-i01",
+              "text": "Босс Ignagduk: забираем квест-айтемы, череп прожимаем, ТП в город"
+            }
+          ],
+          "notes": "В круге Flameskin Ritual можно легко догнать по опыту, респаясь на чекпоинте"
+        },
+        {
+          "id": "act-3-r13",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r13-i01",
+              "text": "Говорим с Servi, забираем перма бафф (вуаль), прожимаем его, забираем Artificer's Orb, забираем чарм"
+            },
+            {
+              "id": "act-3-r13-i02",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r14",
+          "zoneId": "the-matlan-waterways",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r14-i01",
+              "text": "Прожимаем Canal Mechanism, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r15",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r15-i01",
+              "text": "Говорим с Alva (вниз по ступенькам)"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r16",
+          "zoneId": "the-drowned-city",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r16-i01",
+              "text": "Активируем вейпоинт"
+            }
+          ],
+          "notes": "Бежим по дороге"
+        },
+        {
+          "id": "act-3-r17",
+          "zoneId": "the-molten-vault",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r17-i01",
+              "text": "Босс Mektul: убиваем, лутаем квест-айтем, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r18",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r18-i01",
+              "text": "Говорим с Oswald, получаем Artificer's, открываем доступ к Reforging Bench"
+            },
+            {
+              "id": "act-3-r18-i02",
+              "text": "Опционально: чекаем вендоров"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r19",
+          "zoneId": "the-drowned-city",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r19-i01",
+              "text": "ТП по чекпоинту к The Molten Vault"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r20",
+          "zoneId": "apex-of-filth",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r20-i01",
+              "text": "Босс Queen of Filth: лутаем квест-айтем, ТП по чекпоинту к вейпоинту"
+            }
+          ],
+          "notes": "Грибы - зло"
+        },
+        {
+          "id": "act-3-r21",
+          "zoneId": "the-drowned-city",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r21-i01",
+              "text": "Выходим в Ziggurat Encampment"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r22",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r22-i01",
+              "text": "Кликаем по Door, говорим с Alva"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r23",
+          "zoneId": "temple-of-kopec",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r23-i01",
+              "text": "Босс Ketzuli: убиваем, Summon Alva, в ней жмём Investigate Platform, ставим портал, когда она говорит \"Wait\" - выходим в портал"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r24",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r24-i01",
+              "text": "Опционально: чекаем вендоров"
+            },
+            {
+              "id": "act-3-r24-i02",
+              "text": "Входим в Gateway"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r25",
+          "zoneId": "utzaal",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r25-i01",
+              "text": "Босс Viper Napuatzi"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r26",
+          "zoneId": "aggorat",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r26-i01",
+              "text": "Если в предыдущей локации не выпал Sacrificial Heart, фармим его с моба Vaal Goliath после чекпоинта в середине локации Aggorat (если мобы кончились, всегда можно Respawn at Checkpoint)"
+            },
+            {
+              "id": "act-3-r26-i02",
+              "text": "Blood Sacrifice: Place Sacrificial Heart, берём даггер, Stab Sacrificial Heart"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r27",
+          "zoneId": "the-black-chambers",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r27-i01",
+              "text": "Босс Doryani: убиваем, лутать опционально (с него долго падает лут), ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-3-r28",
+          "zoneId": "ziggurat-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-3-r28-i01",
+              "text": "Говорим с Doryani"
+            },
+            {
+              "id": "act-3-r28-i02",
+              "text": "Говорим с Doryani"
+            },
+            {
+              "id": "act-3-r28-i03",
+              "text": "Alva → Travel to Kingsmarch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-04",
+      "title": "Акт 4",
+      "zones": [
+        {
+          "id": "kingsmarch",
+          "aliases": [
+            "Kingsmarch",
+            "g4_town"
+          ],
+          "title": {
+            "en": "Kingsmarch"
+          }
+        },
+        {
+          "id": "isle-of-kin",
+          "aliases": [
+            "Isle of Kin",
+            "g4_1_1"
+          ],
+          "title": {
+            "en": "Isle of Kin"
+          }
+        },
+        {
+          "id": "volcanic-warrens",
+          "aliases": [
+            "Volcanic Warrens",
+            "g4_1_2"
+          ],
+          "title": {
+            "en": "Volcanic Warrens"
+          }
+        },
+        {
+          "id": "kedge-bay",
+          "aliases": [
+            "Kedge Bay",
+            "g4_2_1"
+          ],
+          "title": {
+            "en": "Kedge Bay"
+          }
+        },
+        {
+          "id": "journeys-end",
+          "aliases": [
+            "Journey's End",
+            "g4_2_2"
+          ],
+          "title": {
+            "en": "Journey's End"
+          }
+        },
+        {
+          "id": "whakapanu-island",
+          "aliases": [
+            "Whakapanu Island",
+            "g4_3_1"
+          ],
+          "title": {
+            "en": "Whakapanu Island"
+          }
+        },
+        {
+          "id": "singing-caverns",
+          "aliases": [
+            "Singing Caverns",
+            "g4_3_2"
+          ],
+          "title": {
+            "en": "Singing Caverns"
+          }
+        },
+        {
+          "id": "shrike-island",
+          "aliases": [
+            "Shrike Island",
+            "g4_7"
+          ],
+          "title": {
+            "en": "Shrike Island"
+          }
+        },
+        {
+          "id": "abandoned-prison",
+          "aliases": [
+            "Abandoned Prison",
+            "g4_5_1"
+          ],
+          "title": {
+            "en": "Abandoned Prison"
+          }
+        },
+        {
+          "id": "solitary-confinement",
+          "aliases": [
+            "Solitary Confinement",
+            "g4_5_2"
+          ],
+          "title": {
+            "en": "Solitary Confinement"
+          }
+        },
+        {
+          "id": "eye-of-hinekora",
+          "aliases": [
+            "Eye of Hinekora",
+            "g4_4_1"
+          ],
+          "title": {
+            "en": "Eye of Hinekora"
+          }
+        },
+        {
+          "id": "halls-of-the-dead",
+          "aliases": [
+            "Halls of the Dead",
+            "g4_4_2"
+          ],
+          "title": {
+            "en": "Halls of the Dead"
+          }
+        },
+        {
+          "id": "trial-of-the-ancestors",
+          "aliases": [
+            "Trial of the Ancestors",
+            "g4_4_3"
+          ],
+          "title": {
+            "en": "Trial of the Ancestors"
+          }
+        },
+        {
+          "id": "arastas",
+          "aliases": [
+            "Arastas",
+            "g4_8b"
+          ],
+          "title": {
+            "en": "Arastas"
+          }
+        },
+        {
+          "id": "the-excavation",
+          "aliases": [
+            "The Excavation",
+            "g4_10"
+          ],
+          "title": {
+            "en": "The Excavation"
+          }
+        },
+        {
+          "id": "ngakanu",
+          "aliases": [
+            "Ngakanu",
+            "g4_11_1b"
+          ],
+          "title": {
+            "en": "Ngakanu"
+          }
+        },
+        {
+          "id": "heart-of-the-tribe",
+          "aliases": [
+            "Heart of the Tribe",
+            "g4_11_2"
+          ],
+          "title": {
+            "en": "Heart of the Tribe"
+          }
+        }
+      ],
+      "visits": [
+        {
+          "id": "act-4-r01",
+          "zoneId": "kingsmarch",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r01-i01",
+              "text": "Говорим с Doryani"
+            },
+            {
+              "id": "act-4-r01-i02",
+              "text": "Говорим с Alva, забираем у неё книгу"
+            },
+            {
+              "id": "act-4-r01-i03",
+              "text": "Говорим с Makoru на корабле, отправляемся в один из островов: Isle of Kin, Kedge Bay, Whakapanu Island, Shrike Island, Abandoned Prison"
+            }
+          ],
+          "notes": "Оптимальный порядок и награды в 4 акте меняются каждую лигу. NPC Matiki появляется после убийства финального босса одного из этих островов (остров с Matiki меняется каждую лигу). Обращайте внимание на наличие Matiki после убийства босса, чтобы поговорить с ним и открыть доступ к острову Eye of Hinekora"
+        },
+        {
+          "id": "act-4-r02",
+          "zoneId": "isle-of-kin",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r02-i01",
+              "text": "Опционально: Beast Pen, гарант саппорт-гем лвл 4 с ракки"
+            },
+            {
+              "id": "act-4-r02-i02",
+              "text": "Босс The Blind Beast"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r03",
+          "zoneId": "volcanic-warrens",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r03-i01",
+              "text": "Опционально: Volcanic Nest, гарант topaz/ruby кольцо (в зависимости от того, какого голема убьёте последним)"
+            },
+            {
+              "id": "act-4-r03-i02",
+              "text": "Босс Krutog: убиваем (если лига новая, проверяем наличие Matiki), Return to Ship"
+            },
+            {
+              "id": "act-4-r03-i03",
+              "text": "Makoru → Kedge Bay"
+            }
+          ],
+          "notes": "Идите вдоль магмовой реки, чтобы попасть к боссу"
+        },
+        {
+          "id": "act-4-r04",
+          "zoneId": "kedge-bay",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r04-i01",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "act-4-r05",
+          "zoneId": "journeys-end",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r05-i01",
+              "text": "Босс Captain Hartlin: убиваем, лутаем квест-айтем, выходим в появившийся портал, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r06",
+          "zoneId": "kingsmarch",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r06-i01",
+              "text": "Говорим с Dannig, получаем квест-айтем, чекаем у него шмотки"
+            },
+            {
+              "id": "act-4-r06-i02",
+              "text": "Заходим обратно в портал"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r07",
+          "zoneId": "journeys-end",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r07-i01",
+              "text": "Summon Tujen, говорим с ним, с Freya, нажимаем на Karui Totem"
+            },
+            {
+              "id": "act-4-r07-i02",
+              "text": "Убиваем мобов и Omniphobia, Return to Ship"
+            },
+            {
+              "id": "act-4-r07-i03",
+              "text": "Makoru → Whakapanu Island"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r08",
+          "zoneId": "whakapanu-island",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r08-i01",
+              "text": "Опционально: Crabshell Cavern, гарант саппорт-гем лвл 4 с ракки"
+            },
+            {
+              "id": "act-4-r08-i02",
+              "text": "Босс Great White One: убиваем, лутаем квест-айтем"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r09",
+          "zoneId": "singing-caverns",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r09-i01",
+              "text": "Опционально: Beckoning Clam, убить ракку, забрать Humming Pearl из ракушки (потом в Kingsmarch обменять на рарный амулет)"
+            },
+            {
+              "id": "act-4-r09-i02",
+              "text": "Босс Diamora: убиваем (если лига новая, проверяем наличие Matiki; 0.5.5 Matiki появляется тут), Return to Ship"
+            },
+            {
+              "id": "act-4-r09-i03",
+              "text": "Makoru → Shrike Island"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r10",
+          "zoneId": "shrike-island",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r10-i01",
+              "text": "Босс Scourge: убиваем (если лига новая, проверяем наличие Matiki), Return to Ship"
+            },
+            {
+              "id": "act-4-r10-i02",
+              "text": "Makoru → Abandoned Prison"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r11",
+          "zoneId": "abandoned-prison",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r11-i01",
+              "text": "Выбиваем Chapel Key с мобов-некромансеров, открываем Chapel Door, убиваем ракку, забираем бафф на фляки"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r12",
+          "zoneId": "solitary-confinement",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r12-i01",
+              "text": "Босс The Prisoner: убиваем, Return to Ship"
+            },
+            {
+              "id": "act-4-r12-i02",
+              "text": "Makoru → Eye of Hinekora"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r13",
+          "zoneId": "eye-of-hinekora",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r13-i01",
+              "text": "После третьего триала можно забрать 5% инкриз маны: \"Pay your Respects\""
+            }
+          ]
+        },
+        {
+          "id": "act-4-r14",
+          "zoneId": "halls-of-the-dead",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r14-i01",
+              "text": "Проходите три триала, получаете три тату. На третьем триале нажимаете три раза на тотем, меняете квест татушки на перма баффы (обычно атрибутные лучше)"
+            },
+            {
+              "id": "act-4-r14-i02",
+              "text": "Босс Yama: убиваем, говорим, лутаем квест-айтем"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r15",
+          "zoneId": "trial-of-the-ancestors",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r15-i01",
+              "text": "Говорим с Navali, прожимаем полученную тату, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r16",
+          "zoneId": "kingsmarch",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r16-i01",
+              "text": "Говорим с Tujen, забираем награды"
+            },
+            {
+              "id": "act-4-r16-i02",
+              "text": "Говорим с Rog (если брали жемчужину)"
+            },
+            {
+              "id": "act-4-r16-i03",
+              "text": "Говорим с The Hooded One"
+            },
+            {
+              "id": "act-4-r16-i04",
+              "text": "Опционально: чекаем вендоров"
+            },
+            {
+              "id": "act-4-r16-i05",
+              "text": "Makoru → Arastas"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r17",
+          "zoneId": "arastas",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r17-i01",
+              "text": "Говорите с Missionary Lorandis, заходите в собор"
+            },
+            {
+              "id": "act-4-r17-i02",
+              "text": "Опционально: заберите 3 Exalted Orbs с Evening Bell, напротив можно забрать 3 Regal Orbs с Morning Bell"
+            },
+            {
+              "id": "act-4-r17-i03",
+              "text": "Босс Torvian: убиваем"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r18",
+          "zoneId": "the-excavation",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r18-i01",
+              "text": "Босс Benedictus: убиваем, идёте вперёд, когда появится Speak to The Hooded One, ТП в город"
+            }
+          ],
+          "notes": "Зайдя на босса, как только начнётся его диалог, Respawn at Checkpoint (так скипнете диалог). Далее можно слетать по чекпоинту примерно в начало локации, найти там шрайн, тпнуться по чекпоинту обратно и убивать босса под шрайном. Если есть Паунс, после килла босса, когда откроется дверь, можно в неё прыгнуть паунсом, тогда там можно свободно бегать и поставить портал. Если паунса нет или не получилось, при вспышке, когда появляется Speak to The Hooded One: Respawn at Checkpoint, ставите портал, выходите"
+        },
+        {
+          "id": "act-4-r19",
+          "zoneId": "kingsmarch",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r19-i01",
+              "text": "Опционально: чекаем вендоров"
+            },
+            {
+              "id": "act-4-r19-i02",
+              "text": "Бежим на корабль Makoru → Ngakanu"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r20",
+          "zoneId": "ngakanu",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r20-i01",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "act-4-r21",
+          "zoneId": "heart-of-the-tribe",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r21-i01",
+              "text": "Босс Tavakai: убиваем, говорим с Тавакаем, ТП в город"
+            }
+          ]
+        },
+        {
+          "id": "act-4-r22",
+          "zoneId": "kingsmarch",
+          "optional": false,
+          "items": [
+            {
+              "id": "act-4-r22-i01",
+              "text": "Отдаём Shark Fin Каймане на втором корабле (напротив основного), забираем перма бафф"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

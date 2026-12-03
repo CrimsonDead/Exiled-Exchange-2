@@ -155,10 +155,11 @@ export interface Config {
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
   actsGuideExtended: boolean;
+  actsGuideFilePath: string | null;
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 37,
+  configVersion: 38,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -232,6 +233,7 @@ export const defaultConfig = (): Config => ({
   tipsFrequency: TipsFrequency.Normal,
   readClientLog: false, // default to false, opt-in only
   actsGuideExtended: false,
+  actsGuideFilePath: null,
 });
 
 function upgradeConfig(_config: Config): Config {
@@ -699,6 +701,10 @@ function upgradeConfig(_config: Config): Config {
   if (config.configVersion < 37) {
     config.actsGuideExtended = false;
     config.configVersion = 37;
+  }
+  if (config.configVersion < 38) {
+    config.actsGuideFilePath = null;
+    config.configVersion = 38;
   }
   /* eslint-enable */
 

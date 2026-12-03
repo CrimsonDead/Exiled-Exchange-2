@@ -1,4 +1,4 @@
-# Solutions
+﻿# Solutions
 
 This journal records durable project decisions, not routine task activity. Use this index to read only entries relevant to the current task.
 
@@ -164,3 +164,16 @@ Add a new entry for each consequential decision. Use sequential IDs and English 
 - **Decision:** Request identity automatically when client-log state initializes and after loading completes. Main coalesces one pending message while the game is inactive and sends it on activation. Reuse the outstanding UUID for later loading retries; cancel unsent delivery after other identity evidence or return to character selection. Do not add a manual button or character entry.
 - **Alternatives:** Manual identification, manual character selection, old-log replay, and unconditional input while the game is inactive were rejected.
 - **Consequences:** Mid-zone startup and inactive-focus startup recover automatically without weakening exact-match identity. Unanswered loading attempts may repeat the visible message while identity remains unknown, but known characters receive no further messages.
+
+## SOL-013 - Acts Guide zone aliases derived from the route in Client.txt
+
+- **Date:** 2026-12-02
+- **Status:** accepted
+- **Source:** joint
+- **Related spec:** specs/mvp-1.0.0/specs/done-011-single-file-acts-content.md
+- **Context:** Client.txt identifies areas only by internal IDs (for example G2_2) and area levels. It contains no display names, so the table locations cannot be matched directly to log IDs. The log from the start of the first campaign run (acts 1–2 shown in the first run) was used for the route order and levels.
+- **Decision:** Aliases for acts 1–4 and for travel locations are derived by matching the table route to the first-run sequence of area IDs, then confirmed by the user where ambiguous. Confirmed in this round: G2_2 = Traitor's Passage and G2_3 = The Halani Gates. Other derived mappings are accepted as inferred until reconfirmed. Entries that cannot be placed remain explicit gaps and are not guessed.
+- **Alternatives:** Using the end of the log was rejected because the later part of the session is past the acts. Aliases taken from the act-01 reference were kept only for act 1 zones they already cover.
+- **Consequences:** The content converter can produce a checked file for acts 1–4. Any future correction to an inferred alias is a content change, not a parser change. The mapping must be re-verified against new logs when game updates change area IDs.
+- **Confirmed:** 2026-12-03 by the user for acts 1–4: Ogham Village = G1_13_2, The Manor Ramparts = G1_14, Ogham Manor = G1_15; Lightless Passage = Abyss_Intro, The Well of Souls = Abyss_Hub; act 2–4 mappings as listed in convert-raw-tables.mjs.
+- **Decided:** 2026-12-03: locations that have no table row (Trial of the Sekhemas, The Temple of Chaos, The Trial of Chaos, Plunder's Point) and non-act locations (Vaal Ruins, Shrine Hideout) are not mapped and not added to the content.

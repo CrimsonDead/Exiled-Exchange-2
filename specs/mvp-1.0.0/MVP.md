@@ -1,4 +1,4 @@
-# EE2 Acts Guide — MVP 1.0.0
+﻿# EE2 Acts Guide — MVP 1.0.0
 
 - **Status:** planned; architecture redirected to an EE2 fork
 - **Target:** integrated widget in the user's Exiled Exchange 2 distribution
@@ -99,6 +99,6 @@ Deferred discoveries belong in `TODO.md`. Changes to this scope require explicit
 | 3. Evidence-based automatic completion           | [007 — Evidence-based automatic completion](specs/007-evidence-based-automatic-completion.md)                          | Deferred; optional |
 | 4. Local diagrams                                | [008 — Local diagrams](specs/008-local-diagrams.md)                                                                    | Draft       |
 | 5. Stabilization and fork release validation     | [009 — MVP stabilization and fork release](specs/009-mvp-stabilization-and-fork-release.md)                            | Draft       |
-| 1.1 Single-file multi-act content and visits     | [011 — Single-file multi-act content and visit sequencing](specs/011-single-file-acts-content.md)                     | Draft       |
+| 1.1 Single-file multi-act content and visits     | [011 — Single-file multi-act content and visit sequencing](specs/done-011-single-file-acts-content.md)                     | Done        |
 
 A stage is `Done` only after implementation, verification, explicit user approval, and specification renaming under the task lifecycle.

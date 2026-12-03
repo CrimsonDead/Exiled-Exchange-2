@@ -1,4 +1,4 @@
-# TODO
+﻿# TODO
 
 This file tracks deliberately deferred work discovered during specification audits or implementation. An entry does not authorize implementation: each task still requires its own approved specification.
 
@@ -81,7 +81,7 @@ Add entries with sequential IDs and English text. Link the source and any result
 
 - **Status:** pending
 - **Added:** 2026-12-02
-- **Source:** specs/mvp-1.0.0/specs/011-single-file-acts-content.md
+- **Source:** specs/mvp-1.0.0/specs/done-011-single-file-acts-content.md
 - **Specification:** none
 - **Blocking:** none for specification 011
 - **Description:** The initial guide content (acts 1–4, from specs/mvp-1.0.0/content/source/) has English location names only. Add the Russian `ru` title to each zone once the Russian names are known. Until then the widget shows the English title. Do not guess Russian names.
@@ -91,8 +91,19 @@ Add entries with sequential IDs and English text. Link the source and any result
 
 - **Status:** pending
 - **Added:** 2026-12-02
-- **Source:** specs/mvp-1.0.0/specs/011-single-file-acts-content.md
+- **Source:** specs/mvp-1.0.0/specs/done-011-single-file-acts-content.md
 - **Specification:** none
 - **Blocking:** none for specification 011
 - **Description:** Guide body text (act titles, visit titles, items, and notes) stays in Russian source text in schema 3. Decide how and when to add translations, and whether the language switch should display them, in a later specification.
 - **Completion note:** pending
+
+## TODO-009 — Unassigned log IDs and travel aliases
+
+- **Status:** closed; not tracked
+- **Added:** 2026-12-02
+- **Closed:** 2026-12-03
+- **Source:** specs/mvp-1.0.0/specs/done-011-single-file-acts-content.md
+- **Specification:** specs/mvp-1.0.0/specs/done-011-single-file-acts-content.md
+- **Blocking:** none
+- **Description:** Log IDs `Sanctum_1_Foyer_1`, `G3_10`, `G3_10_Airlock`, `G4_13`, `IncursionHub`, and `HideoutShrine` have no separate table row (or are outside the acts), so they are not mapped. This is the user's decision. Revisit only if the content gains rows for these locations.
+- **Completion note:** Decided by the user on 2026-12-03; not tracked further.

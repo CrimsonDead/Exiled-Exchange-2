@@ -1,11 +1,11 @@
-# 007 — Evidence-based automatic checklist completion
+﻿# 007 — Evidence-based automatic checklist completion
 
 - **Status:** in-progress
 - **Created:** 2026-11-27
 - **Approved:** 2026-11-27
 - **Completed:** pending
 - **MVP stage:** 3
-- **Note:** The fixed-filename rule for the content override is partially superseded by `011-single-file-acts-content.md`.
+- **Note:** The fixed-filename rule for the content override is partially superseded by `done-011-single-file-acts-content.md`.
 
 ## 1. Goal and scope
 

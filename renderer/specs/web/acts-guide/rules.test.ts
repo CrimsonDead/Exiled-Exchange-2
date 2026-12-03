@@ -12,12 +12,14 @@ import {
 const guide = validateGuide(
   JSON.parse(
     fs.readFileSync(
-      path.resolve(__dirname, "../../../public/data/acts-guide/act-01.json"),
+      path.resolve(__dirname, "../../../public/data/acts-guide/guide.json"),
       "utf8",
     ) as string,
   ) as unknown,
 );
-const items = guide.visits.flatMap((visit) => visit.items);
+const items = guide.acts.flatMap((act) =>
+  act.visits.flatMap((visit) => visit.items),
+);
 const beira = items.find((item) => item.id === "clearfell-beira")!;
 const travel = items.find(
   (item) => item.id === "the-grelwood-grim-tangle-travel",

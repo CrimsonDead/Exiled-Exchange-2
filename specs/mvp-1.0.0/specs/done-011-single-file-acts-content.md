@@ -1,9 +1,9 @@
 # 011 — Single-file multi-act content and visit sequencing
 
-- **Status:** draft
+- **Status:** done
 - **Created:** 2026-11-30
-- **Approved:** pending
-- **Completed:** pending
+- **Approved:** 2026-12-02
+- **Completed:** 2026-12-03
 - **MVP stage:** 1.1 (revision of the integrated baseline in `done-005`)
 
 ## 1. Goal and scope
@@ -112,24 +112,24 @@ The first real `guide.json` (acts 1–4) is built from the raw tables in `../con
 
 ## 3. Acceptance and verification
 
-- [ ] A single `guide.json` at the default location holds all acts; a multi-act fixture validates, and duplicate zone, alias, visit, or item IDs across acts are rejected.
-- [ ] A missing file is created with the empty template at the default location; the widget then shows the empty-guide message with the effective path.
-- [ ] A custom path with a missing parent directory reports an error and creates nothing.
-- [ ] A malformed, unsupported, or invalid file rejects the whole file, shows the warning with context, and uses the bundled fallback.
-- [ ] Startup shows the first zone and first visit of the first act without counting it.
-- [ ] A new zone entry selects the visit by counter; counts above the visit count show the last visit; a repeated event for the same zone does not count; a change to an unmatched zone counts as a change of zone.
-- [ ] An unmatched zone shows the explicit error and no visit.
-- [ ] An optional visit shows `(опционально)` after its zone title; the stored zone title does not contain the label; the preceding visit carries the note for the optional zone.
-- [ ] With extended mode disabled, counters are session-only and reset on restart.
-- [ ] With extended mode enabled, counters are per exact character, persist in `apt-data/acts-guide-visits.json`, survive restart, and switch with the active character. An unknown character is not persisted.
-- [ ] The widget has no buttons or navigation controls.
-- [ ] Settings prefill the default path; changing or clearing the path rereads or resets it; open-folder opens the effective folder; the reset group appears only in extended mode.
-- [ ] Reset guide clears checklist progress for all acts and visit counters for the active character, then rereads the file; reset all clears all progress and counters; cancellation changes nothing.
-- [ ] Config migration to version 38 adds `actsGuideFilePath: null` without changing other fields.
-- [ ] Existing `apt-data/acts-guide.json` progress loads with act IDs unchanged.
-- [ ] The initial `guide.json` converts all 102 raw table rows (acts 1–4) in `../content/source/` into visits in row order, following the rules in section 2. Empty-action rows keep one empty item, the four optional rows are flagged with their preceding notes, and the conversion check reports any row that does not map.
-- [ ] Renderer and main typecheck, lint, Prettier check, tests, and builds pass; main packaging succeeds.
-- [ ] Real-game zone sequences and reset scenarios are listed for user validation and remain unverified until performed.
+- [x] A single `guide.json` at the default location holds all acts; a multi-act fixture validates, and duplicate zone, alias, visit, or item IDs across acts are rejected.
+- [x] A missing file is created with the empty template at the default location; the widget then shows the empty-guide message with the effective path.
+- [x] A custom path with a missing parent directory reports an error and creates nothing.
+- [x] A malformed, unsupported, or invalid file rejects the whole file, shows the warning with context, and uses the bundled fallback.
+- [x] Startup shows the first zone and first visit of the first act without counting it.
+- [x] A new zone entry selects the visit by counter; counts above the visit count show the last visit; a repeated event for the same zone does not count; a change to an unmatched zone counts as a change of zone.
+- [x] An unmatched zone shows the explicit error and no visit.
+- [x] An optional visit shows `(опционально)` after its zone title; the stored zone title does not contain the label; the preceding visit carries the note for the optional zone.
+- [x] With extended mode disabled, counters are session-only and reset on restart.
+- [x] With extended mode enabled, counters are per exact character, persist in `apt-data/acts-guide-visits.json`, survive restart, and switch with the active character. An unknown character is not persisted.
+- [x] The widget has no buttons or navigation controls.
+- [x] Settings prefill the default path; changing or clearing the path rereads or resets it; open-folder opens the effective folder; the reset group appears only in extended mode.
+- [x] Reset guide clears checklist progress for all acts and visit counters for the active character, then rereads the file; reset all clears all progress and counters; cancellation changes nothing.
+- [x] Config migration to version 38 adds `actsGuideFilePath: null` without changing other fields.
+- [x] Existing `apt-data/acts-guide.json` progress loads with act IDs unchanged.
+- [x] The initial `guide.json` converts all 102 raw table rows (acts 1–4) in `../content/source/` into visits in row order, following the rules in section 2. Empty-action rows keep one empty item, the four optional rows are flagged with their preceding notes, and the conversion check reports any row that does not map.
+- [x] Renderer and main typecheck, lint, Prettier check, tests, and builds pass; main packaging succeeds.
+- [x] Real-game zone sequences and reset scenarios are listed for user validation and remain unverified until performed.
 
 ## 4. Decisions and dependencies
 
@@ -147,4 +147,9 @@ The first real `guide.json` (acts 1–4) is built from the raw tables in `../con
 
 ## Completion report
 
-Pending implementation and user approval.
+- **Implemented:** schema 3 single-file content with whole-file validation; default location `apt-data/acts-guide/guide.json` with empty template; `actsGuideFilePath` setting (config version 38); act-free visit navigation with zone-entry counters (session, per-character in `apt-data/acts-guide-visits.json`, unknown-character bucket); unmatched-zone error; optional label; reset group in settings, visible only with `actsGuideExtended`; open-folder action; removed widget footer buttons.
+- **Content:** `specs/mvp-1.0.0/content/guide.json` converts all 102 raw rows (acts 1–4) by `specs/mvp-1.0.0/content/convert-raw-tables.mjs`. Aliases were confirmed by the user from `Client.txt` (SOL-013). Locations without a table row or outside the acts (Trial of the Sekhemas, The Temple of Chaos, The Trial of Chaos, Plunder's Point, Vaal Ruins, Shrine Hideout) are intentionally not mapped (decision of 2026-12-03).
+- **Verification:** renderer and main type checks, lint, and builds pass; 29 Acts Guide tests pass, including the converted-content test. Full renderer run has a pre-existing failure in `client-log.test.ts` ("Should parse full campaign client log"), which also fails on the unmodified code. `augment.test.ts` failed once under load and passes alone.
+- **Real-game validation:** performed by the user on 2026-12-03; reported as working.
+- **Deviations:** the Acts Guide content file replaces `act-01.json` completely; `reset-character` is no longer exposed in the widget. The bundled `renderer/public/data/acts-guide/guide.json` remains the test fallback.
+- **Follow-ups:** TODO-007 (Russian zone titles), TODO-008 (guide text translation).

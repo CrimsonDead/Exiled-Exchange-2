@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  findVisit,
+  findZone,
   selectText,
+  selectVisitByCounter,
   validateGuide,
-  validateGuideDetailed,
 } from "@/web/acts-guide/guide";
 
 const source = JSON.parse(
   fs.readFileSync(
-    path.resolve(__dirname, "../../../public/data/acts-guide/act-01.json"),
+    path.resolve(__dirname, "../../../public/data/acts-guide/guide.json"),
     "utf8",
   ),
 ) as unknown;
@@ -19,84 +19,185 @@ function validGuide() {
   return JSON.parse(JSON.stringify(source)) as Record<string, any>;
 }
 
+function twoActGuide() {
+  const guide = validGuide();
+  guide.acts.push({
+    id: "act-02",
+    title: "Акт 2",
+    zones: [
+      {
+        id: "vastiri-outskirts",
+        aliases: ["Vastiri Outskirts", "G2_1"],
+        title: { en: "Vastiri Outskirts" },
+      },
+    ],
+    visits: [
+      {
+        id: "act-2-r01",
+        zoneId: "vastiri-outskirts",
+        items: [{ id: "act-2-r01-raided-camp", text: "Raided Camp" }],
+      },
+    ],
+  });
+  return guide;
+}
+
 describe("Acts Guide content", () => {
-  it("preserves nine visits, thirteen items, aliases, and localization fallback", () => {
+  it("validates the bundled guide and keeps localization fallback", () => {
     const guide = validateGuide(source);
-    expect(guide.visits).toHaveLength(9);
-    expect(guide.visits.flatMap((visit) => visit.items)).toHaveLength(13);
-    expect(findVisit(guide, "G1_TOWN")?.id).toBe("clearfell-encampment-first");
-    expect(findVisit(guide, "the-grelwood")?.id).toBe("the-grelwood-initial");
-    expect(findVisit(guide, "G1_999")).toBeUndefined();
-    expect(selectText(guide.title, "ru")).toBe("Акт 1");
-    expect(selectText(guide.title, "de")).toBe("Act 1");
+    expect(guide.acts).toHaveLength(1);
+    expect(guide.acts[0].visits).toHaveLength(9);
+    expect(guide.acts[0].visits.flatMap((visit) => visit.items)).toHaveLength(
+      13,
+    );
+    expect(findZone(guide, "G1_TOWN")?.zone.id).toBe("clearfell-encampment");
+    expect(findZone(guide, "the-grelwood")?.zone.id).toBe("the-grelwood");
+    expect(findZone(guide, "G1_999")).toBeUndefined();
+    expect(selectText(findZone(guide, "g1_1")!.zone.title, "ru")).toBe(
+      "The Riverbank",
+    );
+    expect(selectText({ en: "Act 1" }, "de")).toBe("Act 1");
   });
 
-  it("configures exactly two automatic items and eleven plain guidance items", () => {
+  it("accepts a multi-act file and finds zones across acts", () => {
+    const guide = validateGuide(twoActGuide());
+    expect(guide.acts.map((act) => act.id)).toEqual(["act-01", "act-02"]);
+    expect(findZone(guide, "g2_1")?.act.id).toBe("act-02");
+  });
+
+  it("accepts an empty acts array", () => {
+    expect(validateGuide({ schemaVersion: 3, acts: [] }).acts).toEqual([]);
+  });
+
+  it("selects visits by counter with the last visit as the ceiling", () => {
     const guide = validateGuide(source);
-    const items = guide.visits.flatMap((visit) => visit.items);
-    const automatic = items.filter((item) => item.autoComplete);
-    expect(automatic.map((item) => item.id)).toEqual([
-      "clearfell-beira",
-      "the-grelwood-grim-tangle-travel",
-    ]);
-    expect(items).toHaveLength(13);
-    expect(automatic[0].autoComplete).toEqual({
-      event: "permanent-bonus",
-      zone: "g1_2",
-      permanentBonus: "+10% to [Resistances|Cold Resistance].",
-    });
+    const act = guide.acts[0];
+    const zone = "clearfell-encampment";
+    expect(selectVisitByCounter(act, zone, 0)?.id).toBe(
+      "clearfell-encampment-first",
+    );
+    expect(selectVisitByCounter(act, zone, 1)?.id).toBe(
+      "clearfell-encampment-first",
+    );
+    expect(selectVisitByCounter(act, zone, 2)?.id).toBe(
+      "clearfell-encampment-second",
+    );
+    expect(selectVisitByCounter(act, zone, 3)?.id).toBe(
+      "clearfell-encampment-third",
+    );
+    expect(selectVisitByCounter(act, zone, 9)?.id).toBe(
+      "clearfell-encampment-third",
+    );
   });
 
-  it("keeps an item readable but disables its invalid automatic rule", () => {
-    const custom = validGuide();
-    custom.visits[2].items[1].autoComplete.permanentBonus = "";
-    const { guide, errors } = validateGuideDetailed(custom);
-    const item = guide.visits[2].items[1];
-    expect(item.text.en).toContain("Beira");
-    expect(item.autoComplete).toBeUndefined();
-    expect(errors[0]).toContain("visits[2].items[1].autoComplete");
-  });
-
-  it("accepts supported rules on custom item IDs", () => {
-    const custom = validGuide();
-    custom.visits[0].items[0] = {
-      id: "my-custom-step",
-      text: { en: "My custom step" },
-      autoComplete: { event: "load-zone", zone: "g1_1" },
-    };
-    const { guide, errors } = validateGuideDetailed(custom);
-    expect(errors).toEqual([]);
-    expect(guide.visits[0].items[0].autoComplete).toEqual({
-      event: "load-zone",
-      zone: "g1_1",
-    });
+  it("marks optional visits and defaults the flag to false", () => {
+    const guide = validGuide();
+    guide.acts[0].visits[0].optional = true;
+    const validated = validateGuide(guide);
+    expect(validated.acts[0].visits[0].optional).toBe(true);
+    expect(validated.acts[0].visits[1].optional).toBe(false);
   });
 
   it.each([
     [
       "schema version",
-      (guide: any) => (guide.schemaVersion = 3),
+      (guide: any) => {
+        guide.schemaVersion = 2;
+      },
       "unsupported schemaVersion",
     ],
     [
-      "missing English",
-      (guide: any) => delete guide.title.en,
+      "missing acts",
+      (guide: any) => {
+        delete guide.acts;
+      },
+      "guide.json.acts: expected an array",
+    ],
+    [
+      "missing English zone title",
+      (guide: any) => {
+        delete guide.acts[0].zones[0].title.en;
+      },
       "English text is required",
     ],
     [
       "empty visits",
-      (guide: any) => (guide.visits = []),
+      (guide: any) => {
+        guide.acts[0].visits = [];
+      },
       "expected a non-empty array",
     ],
     [
-      "duplicate zones",
-      (guide: any) => (guide.zones[1].id = guide.zones[0].id),
+      "duplicate zone IDs across acts",
+      (guide: any) => {
+        guide.acts.push(twoActGuide().acts[1]);
+        guide.acts[1].zones[0].id = guide.acts[0].zones[0].id;
+      },
       "duplicate ID",
     ],
     [
-      "unknown zone",
-      (guide: any) => (guide.visits[0].zoneId = "missing"),
+      "duplicate alias across acts",
+      (guide: any) => {
+        guide.acts.push(twoActGuide().acts[1]);
+        guide.acts[1].zones[0].aliases = ["g1_1"];
+      },
+      "duplicate ID",
+    ],
+    [
+      "duplicate visit IDs across acts",
+      (guide: any) => {
+        guide.acts.push(twoActGuide().acts[1]);
+        guide.acts[1].visits[0].id = "riverbank-initial";
+      },
+      "duplicate ID",
+    ],
+    [
+      "duplicate item IDs across acts",
+      (guide: any) => {
+        guide.acts.push(twoActGuide().acts[1]);
+        guide.acts[1].visits[0].items[0].id = "riverbank-miller";
+      },
+      "duplicate ID",
+    ],
+    [
+      "visit zone from another act",
+      (guide: any) => {
+        guide.acts.push(twoActGuide().acts[1]);
+        guide.acts[1].visits[0].zoneId = "the-riverbank";
+      },
       "unknown zone ID",
+    ],
+    [
+      "unknown zone",
+      (guide: any) => {
+        guide.acts[0].visits[0].zoneId = "missing";
+      },
+      "unknown zone ID",
+    ],
+    [
+      "zone without visits",
+      (guide: any) => {
+        guide.acts[0].zones.push({
+          id: "empty-zone",
+          aliases: [],
+          title: { en: "Empty" },
+        });
+      },
+      "has no visits",
+    ],
+    [
+      "non-boolean optional flag",
+      (guide: any) => {
+        guide.acts[0].visits[0].optional = "yes";
+      },
+      "expected a boolean",
+    ],
+    [
+      "invalid automatic rule",
+      (guide: any) => {
+        guide.acts[0].visits[2].items[1].autoComplete.permanentBonus = "";
+      },
+      "permanentBonus",
     ],
   ])("rejects %s with context", (_name, change, message) => {
     const guide = validGuide();

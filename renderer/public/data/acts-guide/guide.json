@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 3,
+  "acts": [
+    {
+      "id": "act-01",
+      "title": "Акт 1",
+      "zones": [
+        {
+          "id": "the-riverbank",
+          "aliases": ["The Riverbank", "g1_1"],
+          "title": { "en": "The Riverbank", "ru": "The Riverbank" }
+        },
+        {
+          "id": "clearfell-encampment",
+          "aliases": ["Clearfell Encampment", "g1_town"],
+          "title": {
+            "en": "Clearfell Encampment",
+            "ru": "Clearfell Encampment"
+          }
+        },
+        {
+          "id": "clearfell",
+          "aliases": ["Clearfell", "g1_2"],
+          "title": { "en": "Clearfell", "ru": "Clearfell" }
+        },
+        {
+          "id": "the-grelwood",
+          "aliases": ["The Grelwood", "g1_4"],
+          "title": { "en": "The Grelwood", "ru": "The Grelwood" }
+        },
+        {
+          "id": "the-red-vale",
+          "aliases": ["The Red Vale", "g1_5"],
+          "title": { "en": "The Red Vale", "ru": "The Red Vale" }
+        },
+        {
+          "id": "the-grim-tangle",
+          "aliases": ["The Grim Tangle", "g1_6"],
+          "title": { "en": "The Grim Tangle", "ru": "The Grim Tangle" }
+        }
+      ],
+      "visits": [
+        {
+          "id": "riverbank-initial",
+          "zoneId": "the-riverbank",
+          "optional": false,
+          "items": [
+            {
+              "id": "riverbank-miller",
+              "text": "Забираем оружие + гем, убиваем Миллера"
+            }
+          ]
+        },
+        {
+          "id": "clearfell-encampment-first",
+          "zoneId": "clearfell-encampment",
+          "optional": false,
+          "items": [
+            {
+              "id": "clearfell-encampment-renly",
+              "text": "Берем скилл гем у Renly, продаем ему весь ненужный лут с Миллера, если хватает голды - покупаем Талисман во второй Weapon Set, \"Перекатываться\" в форме волка быстрее чем спринтить + нет риска упасть от тычки"
+            }
+          ],
+          "notes": "Чекайте вендора, используя Regex https://poe2.re/vendor, обычно к билд гайду прикладывается regex на левелинг"
+        },
+        {
+          "id": "clearfell-initial",
+          "zoneId": "clearfell",
+          "optional": false,
+          "items": [
+            {
+              "id": "clearfell-abandoned-stash",
+              "text": "Лагерь с Abandoned Stash - лутаем скилл гем"
+            },
+            {
+              "id": "clearfell-beira",
+              "text": "Босс Beira - убиваем - прожимаем квестовый предмет с нее на 10% колд реза",
+              "autoComplete": {
+                "event": "permanent-bonus",
+                "zone": "g1_2",
+                "permanentBonus": "+10% to [Resistances|Cold Resistance]."
+              }
+            }
+          ],
+          "notes": "Mud Borrow - скип"
+        },
+        {
+          "id": "the-grelwood-initial",
+          "zoneId": "the-grelwood",
+          "optional": false,
+          "items": [
+            {
+              "id": "the-grelwood-areagnes-hut",
+              "text": "Любой порядок: Находим Areagne's Hut - лутаем две фляски с Cauldron - убиваем Areagne, получаем саппорт гем"
+            },
+            {
+              "id": "the-grelwood-waypoint",
+              "text": "Активируем Waypoint"
+            },
+            {
+              "id": "the-grelwood-checkpoint",
+              "text": "Активируем Чекпоинт рядом со входом в The Grim Tangle"
+            }
+          ],
+          "notes": "Светящиеся Корни - Вейпоинт. Грибы - The Grim Tangle. Вверх по реке - The Red Vale."
+        },
+        {
+          "id": "the-red-vale-initial",
+          "zoneId": "the-red-vale",
+          "optional": false,
+          "items": [
+            {
+              "id": "the-red-vale-obelisks",
+              "text": "Проходим 3 Obelisk Of Rust, собираем с них квестайтемы. Тп в город"
+            }
+          ],
+          "notes": "Refined Arms дропают пушки на атакеров"
+        },
+        {
+          "id": "clearfell-encampment-second",
+          "zoneId": "clearfell-encampment",
+          "title": "Clearfell Encampment (tp out)",
+          "optional": false,
+          "items": [
+            {
+              "id": "clearfell-encampment-renly-reward",
+              "text": "Говорим с Renly - забираем квест предмет - чекаем предметы у него (под свой билд)"
+            }
+          ]
+        },
+        {
+          "id": "the-grelwood-second",
+          "zoneId": "the-grelwood",
+          "title": "The Grelwood (waypoint tp)",
+          "optional": false,
+          "items": [
+            {
+              "id": "the-grelwood-runic-seals",
+              "text": "Нажимаем 3 Runic Seal рядом с вейпоинтом"
+            },
+            {
+              "id": "the-grelwood-grim-tangle-travel",
+              "text": "Переходим в The Grim Tangle.",
+              "autoComplete": { "event": "load-zone", "zone": "g1_6" }
+            }
+          ]
+        },
+        {
+          "id": "the-grim-tangle-initial",
+          "zoneId": "the-grim-tangle",
+          "optional": false,
+          "items": [
+            {
+              "id": "the-grim-tangle-return",
+              "text": "Сразу тп в город"
+            }
+          ]
+        },
+        {
+          "id": "clearfell-encampment-third",
+          "zoneId": "clearfell-encampment",
+          "title": "Clearfell Encampment (tp out)",
+          "optional": false,
+          "items": [
+            {
+              "id": "clearfell-encampment-una",
+              "text": "Говорим с Una, возвращаемся в портал"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -99,7 +99,10 @@ export type IpcEvent =
   | IpcActsGuideOperation
   | IpcActsGuideState
   | IpcActsGuideContentRequest
-  | IpcActsGuideContentResponse;
+  | IpcActsGuideContentResponse
+  | IpcActsGuideVisitOperation
+  | IpcActsGuideVisitState
+  | IpcActsGuideOpenFolder;
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -253,9 +256,7 @@ type IpcWriteToFile = Event<
 >;
 
 export type ActsGuideCompletionSource =
-  | "manual"
-  | "automatic"
-  | "manual-override";
+  "manual" | "automatic" | "manual-override";
 
 export type ActsGuideItemState = {
   id: string;
@@ -287,12 +288,32 @@ export type ActsGuideSnapshot = {
 
 export type ActsGuideContentRequest = {
   requestId: number;
+  path: string | null;
 };
 
 export type ActsGuideContentResponse = {
   requestId: number;
   content: unknown | null;
+  path: string;
   message?: string;
+};
+
+export type ActsGuideVisitOperation = {
+  requestId: number;
+  characterName: string | null;
+  action: "load" | "enter" | "reset-character" | "reset-all";
+  zoneId?: string;
+};
+
+export type ActsGuideVisitSnapshot = {
+  requestId: number;
+  characterName: string | null;
+  counters: Record<string, number>;
+  message?: string;
+};
+
+export type ActsGuideOpenFolder = {
+  path: string | null;
 };
 
 type IpcActsGuideOperation = Event<
@@ -313,6 +334,21 @@ type IpcActsGuideContentRequest = Event<
 type IpcActsGuideContentResponse = Event<
   "MAIN->CLIENT::acts-guide-content-response",
   ActsGuideContentResponse
+>;
+
+type IpcActsGuideVisitOperation = Event<
+  "CLIENT->MAIN::acts-guide-visit-operation",
+  ActsGuideVisitOperation
+>;
+
+type IpcActsGuideVisitState = Event<
+  "MAIN->CLIENT::acts-guide-visit-state",
+  ActsGuideVisitSnapshot
+>;
+
+type IpcActsGuideOpenFolder = Event<
+  "CLIENT->MAIN::acts-guide-open-folder",
+  ActsGuideOpenFolder
 >;
 
 export type ClientLogEvent =

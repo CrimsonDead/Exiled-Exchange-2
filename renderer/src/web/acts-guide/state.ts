@@ -9,14 +9,39 @@ import type {
   ActsGuideItemState,
   ActsGuideOperation,
   ActsGuideSnapshot,
+  ActsGuideVisitOperation,
+  ActsGuideVisitSnapshot,
 } from "@ipc/types";
 import {
-  findVisit,
+  findZone,
+  GuideAct,
+  GuideItem,
+  GuideVisit,
   RawGuide,
   selectText,
-  validateGuideDetailed,
+  selectVisitByCounter,
+  validateGuide,
+  type GuideZone,
 } from "./guide";
 import { evaluateAutoComplete, shouldApplyAutomatic } from "./rules";
+
+type Counters = Record<string, number>;
+
+export type ActsGuideView =
+  | { kind: "empty" }
+  | { kind: "unmatched"; zoneName: string }
+  | {
+      kind: "visit";
+      act: GuideAct;
+      zone: GuideZone;
+      visit: GuideVisit;
+    };
+
+const bundledPath = "data/acts-guide/guide.json";
+
+function increment(counters: Counters, zoneId: string): Counters {
+  return { ...counters, [zoneId]: (counters[zoneId] ?? 0) + 1 };
+}
 
 export const useActsGuide = createGlobalState(() => {
   const { guideZone, activeCharacter, lastEvent } = useClientLog();
@@ -24,29 +49,75 @@ export const useActsGuide = createGlobalState(() => {
   const contentError = ref("");
   const contentWarning = ref("");
   const contentLoading = ref(false);
-  const selectedVisitId = ref("");
+  const contentPath = ref("");
   const items = ref<ActsGuideItemState[]>([]);
   const storageError = ref("");
+  const visitError = ref("");
   const stateStatus = ref<ActsGuideSnapshot["status"]>("waiting");
   const pending = ref(false);
+  const sessionCounters = ref<Counters>({});
+  const unknownCounters = ref<Counters>({});
+  const characterCounters = ref<Counters>({});
+  let previousZone: string | null = null;
   let requestId = 0;
+  let visitRequestId = 0;
   let contentRequestId = 0;
   let initialized = false;
 
-  const selectedVisit = shallowRef<RawGuide["visits"][number] | null>(null);
   const locale = computed(() => AppConfig().language);
   const extended = computed(() => AppConfig().actsGuideExtended);
+  const counters = computed<Counters>(() => {
+    if (!extended.value) return sessionCounters.value;
+    return activeCharacter.value
+      ? characterCounters.value
+      : unknownCounters.value;
+  });
+  const storageMessage = computed(() => storageError.value || visitError.value);
 
-  function selectVisit(id: string) {
-    selectedVisitId.value = id;
-    selectedVisit.value =
-      guide.value?.visits.find((visit) => visit.id === id) ?? null;
+  const current = computed<ActsGuideView>(() => {
+    const value = guide.value;
+    if (!value || value.acts.length === 0) return { kind: "empty" };
+    if (!guideZone.value) {
+      const act = value.acts[0];
+      const zone = act.zones[0];
+      return {
+        kind: "visit",
+        act,
+        zone,
+        visit: selectVisitByCounter(act, zone.id, 0)!,
+      };
+    }
+    const match = findZone(value, guideZone.value.id);
+    if (!match) return { kind: "unmatched", zoneName: guideZone.value.id };
+    return {
+      kind: "visit",
+      act: match.act,
+      zone: match.zone,
+      visit: selectVisitByCounter(
+        match.act,
+        match.zone.id,
+        counters.value[match.zone.id] ?? 0,
+      )!,
+    };
+  });
+
+  function itemLocation(
+    itemId: string,
+  ): { act: GuideAct; item: GuideItem } | undefined {
+    for (const act of guide.value?.acts ?? []) {
+      for (const visit of act.visits) {
+        const item = visit.items.find((candidate) => candidate.id === itemId);
+        if (item) return { act, item };
+      }
+    }
+    return undefined;
   }
 
   function send(
     action: ActsGuideOperation["action"],
     itemId = "",
     source: ActsGuideCompletionSource = "manual",
+    guideId = guide.value?.acts[0]?.id ?? "guide",
   ) {
     if (!extended.value) return;
     const id = ++requestId;
@@ -58,9 +129,25 @@ export const useActsGuide = createGlobalState(() => {
         requestId: id,
         action,
         characterName: activeCharacter.value,
-        guideId: guide.value?.id ?? "act-01",
+        guideId,
         ...(action === "set-item" ? { itemId, source } : {}),
       } as ActsGuideOperation,
+    });
+  }
+
+  function sendVisit(
+    action: ActsGuideVisitOperation["action"],
+    zoneId?: string,
+  ) {
+    if (!extended.value) return;
+    Host.sendEvent({
+      name: "CLIENT->MAIN::acts-guide-visit-operation",
+      payload: {
+        requestId: ++visitRequestId,
+        characterName: activeCharacter.value,
+        action,
+        ...(zoneId === undefined ? {} : { zoneId }),
+      } as ActsGuideVisitOperation,
     });
   }
 
@@ -75,38 +162,48 @@ export const useActsGuide = createGlobalState(() => {
     },
   );
 
+  Host.onEvent(
+    "MAIN->CLIENT::acts-guide-visit-state",
+    (snapshot: ActsGuideVisitSnapshot) => {
+      if (!extended.value || snapshot.characterName !== activeCharacter.value) {
+        return;
+      }
+      if (snapshot.message) {
+        visitError.value = snapshot.message;
+        return;
+      }
+      visitError.value = "";
+      characterCounters.value = snapshot.counters;
+    },
+  );
+
   async function bundledContent(): Promise<unknown> {
-    const response = await fetch(
-      `${import.meta.env.BASE_URL}data/acts-guide/act-01.json`,
-    );
+    const response = await fetch(`${import.meta.env.BASE_URL}${bundledPath}`);
     if (!response.ok) {
-      throw new Error(`Cannot load Act 1 guide (${response.status})`);
+      throw new Error(
+        `Cannot load the bundled Acts Guide (${response.status})`,
+      );
     }
     return (await response.json()) as unknown;
   }
 
   async function applyContent(response: ActsGuideContentResponse) {
-    let content = response.content;
     let warning = response.message ?? "";
-    if (content === null) content = await bundledContent();
-    let validated;
-    try {
-      validated = validateGuideDetailed(content);
-    } catch (error) {
-      if (response.content === null) throw error;
-      warning = `${warning}${warning ? "\n" : ""}Invalid custom Acts Guide: ${String(error)}; using the bundled guide.`;
-      validated = validateGuideDetailed(await bundledContent());
+    let validated: RawGuide;
+    if (response.content === null) {
+      validated = validateGuide(await bundledContent());
+    } else {
+      try {
+        validated = validateGuide(response.content);
+      } catch (error) {
+        warning = `${warning}${warning ? "\n" : ""}Invalid Acts Guide: ${String(error)}; using the bundled guide.`;
+        validated = validateGuide(await bundledContent());
+      }
     }
     if (contentRequestId !== response.requestId) return;
-    guide.value = validated.guide;
-    contentWarning.value = [warning, ...validated.errors]
-      .filter(Boolean)
-      .join("\n");
-    const matchingVisit =
-      (guideZone.value && findVisit(guide.value, guideZone.value.id)) ||
-      guide.value.visits.find((visit) => visit.id === selectedVisitId.value) ||
-      guide.value.visits[0];
-    selectVisit(matchingVisit.id);
+    guide.value = validated;
+    contentPath.value = response.path;
+    contentWarning.value = warning;
     send("load");
   }
 
@@ -134,7 +231,17 @@ export const useActsGuide = createGlobalState(() => {
     contentWarning.value = "";
     Host.sendEvent({
       name: "CLIENT->MAIN::acts-guide-content-request",
-      payload: { requestId: id },
+      payload: {
+        requestId: id,
+        path: AppConfig().actsGuideFilePath || null,
+      },
+    });
+  }
+
+  function openFolder() {
+    Host.sendEvent({
+      name: "CLIENT->MAIN::acts-guide-open-folder",
+      payload: { path: AppConfig().actsGuideFilePath || null },
     });
   }
 
@@ -144,26 +251,57 @@ export const useActsGuide = createGlobalState(() => {
     reload();
   }
 
-  watch(activeCharacter, () => {
-    if (!extended.value) return;
-    items.value = [];
-    stateStatus.value = "waiting";
-    if (initialized && guide.value) send("load");
+  function countEntry(zoneId: string) {
+    if (!extended.value) {
+      sessionCounters.value = increment(sessionCounters.value, zoneId);
+    } else if (!activeCharacter.value) {
+      unknownCounters.value = increment(unknownCounters.value, zoneId);
+    } else {
+      characterCounters.value = increment(characterCounters.value, zoneId);
+      sendVisit("enter", zoneId);
+    }
+  }
+
+  watch(guideZone, (zone) => {
+    if (!zone) return;
+    const previous = previousZone;
+    previousZone = zone.id;
+    const isEntry =
+      previous === null || previous.toLowerCase() !== zone.id.toLowerCase();
+    if (!isEntry || !guide.value) return;
+    const match = findZone(guide.value, zone.id);
+    if (match) countEntry(match.zone.id);
   });
+
+  watch(activeCharacter, (character) => {
+    if (!extended.value || !character) return;
+    unknownCounters.value = {};
+    characterCounters.value = {};
+    if (initialized) {
+      sendVisit("load");
+      if (guide.value) send("load");
+    }
+  });
+
+  watch(
+    () => AppConfig().actsGuideFilePath,
+    () => {
+      if (initialized) reload();
+    },
+  );
 
   watch(extended, (enabled) => {
     requestId++;
     pending.value = false;
     items.value = [];
     storageError.value = "";
+    visitError.value = "";
     stateStatus.value = "waiting";
-    if (enabled && initialized && guide.value) send("load");
-  });
-
-  watch(guideZone, (zone) => {
-    if (!zone || !guide.value) return;
-    const visit = findVisit(guide.value, zone.id);
-    if (visit) selectVisit(visit.id);
+    characterCounters.value = {};
+    if (enabled && initialized && activeCharacter.value) {
+      sendVisit("load");
+      if (guide.value) send("load");
+    }
   });
 
   watch(lastEvent, (event) => {
@@ -178,21 +316,23 @@ export const useActsGuide = createGlobalState(() => {
     ) {
       return;
     }
-    for (const visit of guide.value.visits) {
-      for (const item of visit.items) {
-        if (
-          item.autoComplete &&
-          shouldApplyAutomatic(items.value, item.id) &&
-          evaluateAutoComplete(
-            guide.value,
-            item.autoComplete,
-            event,
-            activeCharacter.value,
-            guideZone.value?.id ?? null,
-          )
-        ) {
-          send("set-item", item.id, "automatic");
-          return;
+    for (const act of guide.value.acts) {
+      for (const visit of act.visits) {
+        for (const item of visit.items) {
+          if (
+            item.autoComplete &&
+            shouldApplyAutomatic(items.value, item.id) &&
+            evaluateAutoComplete(
+              guide.value,
+              item.autoComplete,
+              event,
+              activeCharacter.value,
+              guideZone.value?.id ?? null,
+            )
+          ) {
+            send("set-item", item.id, "automatic", act.id);
+            return;
+          }
         }
       }
     }
@@ -200,13 +340,14 @@ export const useActsGuide = createGlobalState(() => {
 
   return {
     guide,
+    current,
     contentError,
     contentWarning,
     contentLoading,
-    selectedVisit,
-    selectedVisitId,
+    contentPath,
     items,
     storageError,
+    storageMessage,
     pending,
     guideZone,
     activeCharacter,
@@ -215,7 +356,7 @@ export const useActsGuide = createGlobalState(() => {
     selectText,
     init,
     reload,
-    selectVisit,
+    openFolder,
     itemState(itemId: string) {
       return items.value.find((item) => item.id === itemId);
     },
@@ -226,22 +367,26 @@ export const useActsGuide = createGlobalState(() => {
     },
     setItem(itemId: string, completed: boolean) {
       if (!activeCharacter.value || pending.value || storageError.value) return;
-      const automatic = guide.value?.visits.some((visit) =>
-        visit.items.some(
-          (item) => item.id === itemId && item.autoComplete !== undefined,
-        ),
+      const location = itemLocation(itemId);
+      if (!location?.item.autoComplete) return;
+      send(
+        "set-item",
+        itemId,
+        completed ? "manual" : "manual-override",
+        location.act.id,
       );
-      if (!automatic) return;
-      send("set-item", itemId, completed ? "manual" : "manual-override");
     },
     resetGuide() {
-      if (activeCharacter.value) send("reset-guide");
-    },
-    resetCharacter() {
-      if (activeCharacter.value) send("reset-character");
+      if (!activeCharacter.value) return;
+      send("reset-guide");
+      sendVisit("reset-character");
+      characterCounters.value = {};
+      reload();
     },
     resetAll() {
       send("reset-all");
+      sendVisit("reset-all");
+      characterCounters.value = {};
     },
   };
 });

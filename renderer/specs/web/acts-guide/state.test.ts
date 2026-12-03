@@ -56,6 +56,7 @@ describe("Acts Guide state", () => {
     const contentResponse: ActsGuideContentResponse = {
       requestId: (contentRequest!.payload as { requestId: number }).requestId,
       content: null,
+      path: "guide.json",
     };
     handler("MAIN->CLIENT::acts-guide-content-response")(contentResponse);
     await vi.waitFor(() => expect(operations()).toHaveLength(1));
@@ -75,7 +76,7 @@ describe("Acts Guide state", () => {
     expect(actsGuide.items.value).toEqual([]);
     expect(actsGuide.guideZone.value?.id).toBe("g1_2");
     expect(
-      actsGuide.guide.value?.visits[2].items[1].autoComplete,
+      actsGuide.guide.value?.acts[0].visits[2].items[1].autoComplete,
     ).toBeDefined();
 
     clientLog.handleLine(bonusLine);

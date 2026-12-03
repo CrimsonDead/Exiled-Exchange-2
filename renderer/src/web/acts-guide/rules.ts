@@ -1,19 +1,15 @@
 import type { ActsGuideItemState, ClientLogEvent } from "@ipc/types";
-import type { AutoCompleteRule, RawGuide } from "./guide";
-
-function sameZone(left: string, right: string): boolean {
-  return left.toLowerCase() === right.toLowerCase();
-}
+import { findZone, type AutoCompleteRule, type RawGuide } from "./guide";
 
 export function guideZoneMatches(
   guide: RawGuide,
   expected: string,
   actual: string,
 ): boolean {
-  return guide.zones.some(
-    (zone) =>
-      [zone.id, ...zone.aliases].some((alias) => sameZone(alias, expected)) &&
-      [zone.id, ...zone.aliases].some((alias) => sameZone(alias, actual)),
+  const expectedZone = findZone(guide, expected);
+  return (
+    expectedZone !== undefined &&
+    findZone(guide, actual)?.zone.id === expectedZone.zone.id
   );
 }
 

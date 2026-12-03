@@ -164,18 +164,16 @@ export class ActsGuideStore {
     )
       ? this.data.characters[operation.characterName]
       : undefined;
-    const guide =
-      character &&
-      Object.prototype.hasOwnProperty.call(character.guides, operation.guideId)
-        ? character.guides[operation.guideId]
-        : undefined;
-    return {
-      ...base,
-      status: "ready",
-      items: Object.entries(guide?.items ?? {}).map(([itemId, item]) => ({
+    const items = Object.values(character?.guides ?? {}).flatMap((guide) =>
+      Object.entries(guide.items).map(([itemId, item]) => ({
         id: itemId,
         source: item.source,
       })),
+    );
+    return {
+      ...base,
+      status: "ready",
+      items,
     };
   }
 
@@ -183,7 +181,7 @@ export class ActsGuideStore {
     await this.ready;
     let operationError: string | undefined;
     try {
-      if (operation.guideId !== "act-01") throw new Error("Unknown guide.");
+      id(operation.guideId, "guide");
       if (operation.characterName !== null)
         id(operation.characterName, "character");
       if (operation.action === "set-item") {
@@ -205,8 +203,7 @@ export class ActsGuideStore {
         if (!operation.characterName) throw new Error("Character is unknown.");
         await this.mutate((data) => {
           const character = data.characters[operation.characterName!];
-          if (character)
-            Reflect.deleteProperty(character.guides, operation.guideId);
+          if (character) character.guides = emptyGuides();
         });
       } else if (operation.action === "reset-character") {
         if (!operation.characterName) throw new Error("Character is unknown.");
