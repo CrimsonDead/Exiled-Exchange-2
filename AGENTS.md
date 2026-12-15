@@ -30,7 +30,7 @@ This repository is a fork of Exiled Exchange 2 (EE2) that hosts the EE2 Acts Gui
 
 Taken from EE2 CI (`.github/workflows/`) and `package.json`. Run each command from the package directory. Use Node 24.
 
-- Renderer: `npm ci`, then `npm run make-index-files` before tests and builds. Checks: `npm run check-types`, `npm run lint`, `npm run test`, `npm run build`. Formatting: `npm run format` rewrites files, so confirm the result with `git status`.
+- Renderer: `npm ci`. Index files are generated automatically by a Vite plugin (`renderer/src/assets/vite-plugin-make-indexes.ts`) during tests and builds. Checks: `npm run check-types`, `npm run lint`, `npm run test`, `npm run build`. Formatting: `npm run format` rewrites files, so confirm the result with `git status`.
 - Main: `npm ci`. Checks: `npm run check-types`, `npm run lint`, `npm run build`. Local packaging: `npm run package`. Signing requires a certificate. The main package has no test runner yet (TODO-004).
 
 ## Verification
